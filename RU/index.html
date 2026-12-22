@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SIMSIZ — Центр мобильных устройств">
+    <title>SIMSIZ | Центр мобильных устройств</title>
+    <link rel="stylesheet" href="../../CSS/steyle.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <a href="index.html" class="logo">
+            <img src="../../Photo/logo/SIMSIZ Mobil Tech Logo.png" alt="SIMSIZ">
+        </a>
+
+        <nav class="navbar">
+            <a href="index.html" class="active">Главная</a>
+            <a href="#catalog">Каталог</a>
+            <a href="#discount">Акции</a>
+            <a href="details.html">Вопросы</a>
+            <a href="about.html">О нас</a>
+            <a href="contact.html">Контакты</a>
+        </nav>
+
+        <div class="header-actions">
+            <a href="../index.html" class="lang-btn">UZ</a>
+            <a href="login.html" class="login-btn">Войти</a>
+            <a href="register.html" class="register-btn">Регистрация</a>
+            <button class="cart-btn" onclick="showCart()">
+                🛒 <span id="cart-count">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <span class="hero-tag">ЦЕНТР МОБИЛЬНЫХ УСТРОЙСТВ SIMSIZ</span>
+
+                <h1>
+                    Технологии
+                    <span>для вас!</span>
+                </h1>
+
+                <p>
+                    Самые современные смартфоны, ноутбуки
+                    и аксессуары. Качество, надёжность и
+                    удобная покупка — всё в одном месте!
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#catalog" class="primary-btn">
+                        Смотреть каталог →
+                    </a>
+
+                    <a href="details.html" class="secondary-btn">
+                        Вопросы (FAQ)
+                    </a>
+                </div>
+
+                <div class="hero-stats">
+                    <div>
+                        <h3>1000+</h3>
+                        <p>Товаров</p>
+                    </div>
+                    <div>
+                        <h3>100%</h3>
+                        <p>Надёжность</p>
+                    </div>
+                    <div>
+                        <h3>24/7</h3>
+                        <p>Поддержка</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="glow"></div>
+                <div class="phone">📱</div>
+                <div class="floating-card">
+                    <span>✦</span>
+                    Премиум технологии
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section class="services">
+            <div class="service-card">
+                <span>🚚</span>
+                <div>
+                    <h3>Быстрая доставка</h3>
+                    <p>Ваш заказ доставят быстро</p>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <span>🛡️</span>
+                <div>
+                    <h3>Официальная гарантия</h3>
+                    <p>Надёжный сервис</p>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <span>🎧</span>
+                <div>
+                    <h3>Постоянная помощь</h3>
+                    <p>Поддержка клиентов</p>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <span>💳</span>
+                <div>
+                    <h3>Удобная оплата</h3>
+                    <p>Удобные способы оплаты</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CATALOG -->
+        <section class="catalog" id="catalog">
+            <div class="section-title">
+                <div>
+                    <span class="small-title">НАШ КАТАЛОГ</span>
+                    <h2>Популярные товары</h2>
+                    <p>Выберите нужное устройство</p>
+                </div>
+
+                <div class="search-box">
+                    <input
+                        type="search"
+                        id="search"
+                        placeholder="Поиск товара..."
+                    >
+                    <button onclick="searchProducts()">⌕</button>
+                </div>
+            </div>
+
+            <div class="category-list">
+                <button class="category active" onclick="filterProducts('all', this)">Все</button>
+                <button class="category" onclick="filterProducts('Telefon', this)">Смартфоны</button>
+                <button class="category" onclick="filterProducts('Aksessuar', this)">Аксессуары</button>
+                <button class="category" onclick="filterProducts('Noutbuk', this)">Ноутбуки</button>
+            </div>
+
+            <div class="products" id="products">
+
+                <article class="product-card" data-category="Telefon">
+                    <div class="product-image">
+                        <span class="product-badge">TOP</span>
+                        <div class="product-emoji">📱</div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Apple</span>
+                        <h3>iPhone 16 Pro</h3>
+                        <p class="product-description">256 ГБ • Титан</p>
+                        <div class="product-bottom">
+                            <strong>16 000 000 сум</strong>
+                        </div>
+                        <button onclick="addToCart('iPhone 16 Pro', 16000000)">
+                            🛒 В корзину
+                        </button>
+                    </div>
+                </article>
+
+                <article class="product-card" data-category="Telefon">
+                    <div class="product-image">
+                        <div class="product-emoji">📱</div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Samsung</span>
+                        <h3>Galaxy S25 Ultra</h3>
+                        <p class="product-description">256 ГБ • Титан</p>
+                        <div class="product-bottom">
+                            <strong>17 500 000 сум</strong>
+                        </div>
+                        <button onclick="addToCart('Galaxy S25 Ultra', 17500000)">
+                            🛒 В корзину
+                        </button>
+                    </div>
+                </article>
+
+                <article class="product-card" data-category="Telefon">
+                    <div class="product-image">
+                        <span class="product-badge sale">SALE</span>
+                        <div class="product-emoji">📱</div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Xiaomi</span>
+                        <h3>Xiaomi 15</h3>
+                        <p class="product-description">256 ГБ • Чёрный</p>
+                        <div class="product-bottom">
+                            <strong>9 500 000 сум</strong>
+                        </div>
+                        <button onclick="addToCart('Xiaomi 15', 9500000)">
+                            🛒 В корзину
+                        </button>
+                    </div>
+                </article>
+
+                <article class="product-card" data-category="Aksessuar">
+                    <div class="product-image">
+                        <div class="product-emoji">🎧</div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Apple</span>
+                        <h3>AirPods Pro</h3>
+                        <p class="product-description">Беспроводные • Белые</p>
+                        <div class="product-bottom">
+                            <strong>2 500 000 сум</strong>
+                        </div>
+                        <button onclick="addToCart('AirPods Pro', 2500000)">
+                            🛒 В корзину
+                        </button>
+                    </div>
+                </article>
+
+                <article class="product-card" data-category="Noutbuk">
+                    <div class="product-image">
+                        <div class="product-emoji">💻</div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Apple</span>
+                        <h3>MacBook Air</h3>
+                        <p class="product-description">M4 • 16 ГБ</p>
+                        <div class="product-bottom">
+                            <strong>15 000 000 сум</strong>
+                        </div>
+                        <button onclick="addToCart('MacBook Air', 15000000)">
+                            🛒 В корзину
+                        </button>
+                    </div>
+                </article>
+
+                <article class="product-card" data-category="Aksessuar">
+                    <div class="product-image">
+                        <div class="product-emoji">⌚</div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Apple</span>
+                        <h3>Apple Watch</h3>
+                        <p class="product-description">Умные часы</p>
+                        <div class="product-bottom">
+                            <strong>4 000 000 сум</strong>
+                        </div>
+                        <button onclick="addToCart('Apple Watch', 4000000)">
+                            🛒 В корзину
+                        </button>
+                    </div>
+                </article>
+
+            </div>
+
+            <p id="empty-message" class="empty-message" hidden>
+                Товар не найден.
+            </p>
+        </section>
+
+        <!-- DISCOUNT -->
+        <section class="discount" id="discount">
+            <div>
+                <span class="small-title">СПЕЦПРЕДЛОЖЕНИЕ</span>
+                <h2>Новые возможности<br>в мире технологий!</h2>
+                <p>Покупать с SIMSIZ ещё удобнее.</p>
+                <a href="#catalog" class="primary-btn">Купить →</a>
+            </div>
+            <div class="gift">🎁</div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="about-section" id="about">
+            <span class="since-badge">SINCE 2012</span>
+            <h2>SIMSIZ — надёжный выбор!</h2>
+            <p>
+                С 2012 года мы предлагаем клиентам современные мобильные устройства,
+                качественные аксессуары и надёжный сервис.
+                Время работы: <strong>Ежедневно 08:00 – 22:00</strong>.
+            </p>
+
+            <!-- БРЕНДЫ -->
+            <div class="brands-grid">
+                <div class="brand-card">
+                    <img src="../../Photo/logo/Gemini_Generated_Image_268c7a1f13e27068-9.jpeg" alt="Redmi" loading="lazy">
+                </div>
+                <div class="brand-card">
+                    <img src="../../Photo/logo/Gemini_Generated_Image_268c7a1f13e27068-8.jpeg" alt="Honor" loading="lazy">
+                </div>
+                <div class="brand-card">
+                    <img src="../../Photo/logo/Gemini_Generated_Image_268c7a1f13e27068.jpeg" alt="Samsung" loading="lazy">
+                </div>
+                <div class="brand-card">
+                    <img src="../../Photo/logo/Gemini_Generated_Image_268c7a1f13e27068-6.jpeg" alt="Infinix" loading="lazy">
+                </div>
+                <div class="brand-card">
+                    <img src="../../Photo/logo/Gemini_Generated_Image_268c7a1f13e27068-5.jpeg" alt="Tecno" loading="lazy">
+                </div>
+                <div class="brand-card">
+                    <img src="../../Photo/logo/Gemini_Generated_Image_268c7a1f13e27068-4.jpeg" alt="Seven Saber" loading="lazy">
+                </div>
+                <div class="brand-card">
+                    <img src="../../Photo/logo/Gemini_Generated_Image_268c7a1f13e27068-3.jpeg" alt="Remax" loading="lazy">
+                </div>
+                <div class="brand-card">
+                    <img src="../../Photo/logo/Gemini_Generated_Image_268c7a1f13e27068-2.jpeg" alt="Saiya" loading="lazy">
+                </div>
+                <div class="brand-card">
+                    <img src="../../Photo/logo/Gemini_Generated_Image_7c1c30db98eb66b8.jpeg" alt="Unme" loading="lazy">
+                </div>
+                <div class="brand-card">
+                    <img src="../../Photo/logo/Gemini_Generated_Image_268c7a1f13e27068 copy.jpeg" alt="Jmary" loading="lazy">
+                </div>
+            </div>
+
+            <!-- КОНТАКТЫ -->
+            <div class="contact-strip">
+                <a href="tel:+998979106009" class="social-circle" title="+998 97 910 60 09" aria-label="Телефон">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/>
+                    </svg>
+                </a>
+
+                <a href="https://t.me/simsiz6009" target="_blank" rel="noopener noreferrer" class="social-circle" title="Telegram" aria-label="Telegram">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                    </svg>
+                </a>
+
+                <a href="https://www.instagram.com/simsiz_by_feruz?utm_source=ig_web_button_share_sheet&jplx=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="social-circle" title="Instagram" aria-label="Instagram">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+                    </svg>
+                </a>
+            </div>
+
+            <!-- КАРТЫ -->
+            <div class="maps-grid">
+                <div class="map-card">
+                    <h3>📍 SiMSiZ</h3>
+                    <p>Ежедневно: 08:00 – 22:00</p>
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3313.0004582988913!2d66.85905700851657!3d39.91548882974553!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3f4d6d0055698c45%3A0x4049726a47fe2323!2sSiMSiZ!5e0!3m2!1sru!2s!4v1797776011187!5m2!1sru!2s"
+                        loading="lazy"
+                        allowfullscreen=""
+                        referrerpolicy="strict-origin-when-cross-origin">
+                    </iframe>
+                </div>
+
+                <div class="map-card">
+                    <h3>📍 KaTTa SiMSiZ</h3>
+                    <p>Ежедневно: 08:00 – 22:00</p>
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d437.6356201883388!2d66.86107425147875!3d39.914121878933585!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3f4d6d4f86b22169%3A0x1400df791df748ce!2sKaTTa%20SiMSiZ!5e0!3m2!1sru!2s!4v1797776163437!5m2!1sru!2s"
+                        loading="lazy"
+                        allowfullscreen=""
+                        referrerpolicy="strict-origin-when-cross-origin">
+                    </iframe>
+                </div>
+            </div>
+
+            <a href="about.html" class="about-link">Подробнее о нас →</a>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="index.html">
+                    <img src="../../Photo/logo/SIMSIZ Mobil Tech Logo.png" alt="SIMSIZ Logo">
+                </a>
+                <p>Центр мобильных устройств • Since 2012</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="index.html">Главная</a>
+                <a href="#catalog">Каталог</a>
+                <a href="details.html">Вопросы</a>
+                <a href="about.html">О нас</a>
+                <a href="contact.html">Контакты</a>
+            </div>
+
+            <div class="footer-contacts">
+                <a href="tel:+998979106009">+998 97 910 60 09</a>
+                <a href="https://t.me/simsiz6009" target="_blank" rel="noopener noreferrer">Telegram</a>
+                <a href="https://www.instagram.com/simsiz_by_feruz?utm_source=ig_web_button_share_sheet&jplx=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </div>
+        </div>
+
+        <p class="copyright">
+            © 2026 SIMSIZ. Все права защищены.
+        </p>
+    </footer>
+
+    <!-- CART PANEL -->
+    <div class="cart-overlay" id="cart-overlay" onclick="closeCart(event)">
+        <div class="cart-panel">
+            <div class="cart-heading">
+                <h2>Корзина</h2>
+                <button onclick="hideCart()">✕</button>
+            </div>
+
+            <div id="cart-items"></div>
+
+            <div class="cart-total">
+                <h3>Итого: <span id="cart-total">0 сум</span></h3>
+                <button class="checkout-btn" onclick="sendOrderToBot()" style="width: 100%; border: none;">
+                    Оформить заказ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../script.js"></script>
+</body>
+</html>

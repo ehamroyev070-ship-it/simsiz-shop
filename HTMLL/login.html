@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIMSIZ | Kirish</title>
+    <link rel="stylesheet" href="../CSS/login.css">
+</head>
+<body>
+
+<header class="topbar">
+    <a href="index.html" class="logo">
+        <img src="../Photo/logo/SIMSIZ Mobil Tech Logo.png" alt="SIMSIZ">
+    </a>
+    <a href="index.html" class="back-link">← Do‘konga qaytish</a>
+</header>
+
+<main class="page">
+    <section class="auth-card">
+
+        <!-- CHAP TOMON: VIZUAL PANEL -->
+        <div class="visual-panel">
+            <div class="visual-content">
+                <span class="eyebrow">SIMSIZ MOBIL TEXNOLOGIYALAR</span>
+
+                <h1>
+                    Xush<br>kelibsiz!
+                </h1>
+
+                <p>
+                    Sevimli texnologiyalaringiz sizni kutmoqda.
+                    Hisobingizga kiring va yangi imkoniyatlarni kashf eting.
+                </p>
+
+                <div class="visual-features">
+                    <div><span>✓</span> Sifatli qurilmalar</div>
+                    <div><span>✓</span> Ishonchli xarid</div>
+                    <div><span>✓</span> Maxsus takliflar</div>
+                </div>
+            </div>
+
+            <div class="device-art">
+                <div class="circle circle-one"></div>
+                <div class="circle circle-two"></div>
+
+                <div class="phone-art">
+                    <div class="phone-camera"></div>
+                    <div class="phone-screen">
+                        <span>SIMSIZ</span>
+                        <div class="screen-wifi">⌁</div>
+                        <small>Texnologiya barcha uchun</small>
+                    </div>
+                </div>
+
+                <div class="floating-item item-one">✦ Premium sifat</div>
+                <div class="floating-item item-two">⚡ Tez va qulay</div>
+            </div>
+
+            <div class="visual-footer">
+                SIMSIZ — MOBIL TEXNOLOGIYALAR MARKAZI
+            </div>
+        </div>
+
+        <!-- O'NG TOMON: FORMA PANELI -->
+        <div class="form-panel">
+            <div class="form-inner">
+
+                <div class="mobile-brand">
+                    <h2>SIMSIZ</h2>
+                    <span>MOBIL TEXNOLOGIYALAR MARKAZI</span>
+                </div>
+
+                <!-- LOGIN -->
+                <div class="form-view active" id="login-view">
+
+                    <div class="form-icon">↗</div>
+                    <span class="form-label">SHAXSIY KABINET</span>
+                    <h2>Xush kelibsiz!</h2>
+
+                    <p class="form-description">
+                        Sizni yana ko‘rib turganimizdan xursandmiz.
+                        Davom etish uchun ma’lumotlaringizni kiriting.
+                    </p>
+
+                    <form id="login-form">
+
+                        <div class="input-group">
+                            <label for="login-user">Email yoki telefon raqami</label>
+                            <input
+                                id="login-user"
+                                type="text"
+                                placeholder="Email yoki telefon raqamingizni kiriting"
+                                autocomplete="username"
+                                required
+                            >
+                        </div>
+
+                        <div class="input-group">
+                            <label for="login-pass">Parol</label>
+                            <div class="password-wrap">
+                                <input
+                                    id="login-pass"
+                                    type="password"
+                                    placeholder="Parolingizni kiriting"
+                                    autocomplete="current-password"
+                                    required
+                                >
+                                <button type="button" class="toggle-pass" onclick="togglePassword('login-pass', this)">
+                                    Ko‘rish
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="options">
+                            <label class="check-label">
+                                <input type="checkbox">
+                                Meni eslab qol
+                            </label>
+
+                            <a href="#" class="forgot">
+                                Parolni unutdingizmi?
+                            </a>
+                        </div>
+
+                        <button type="submit" class="main-btn">
+                            Hisobga kirish <span>→</span>
+                        </button>
+
+                    </form>
+
+                    <div class="separator">
+                        <span>SIMSIZ OILASIGA YANGIMISIZ?</span>
+                    </div>
+
+                    <p class="bottom-text">
+                        Hisobingiz yo‘qmi?
+                        <button type="button" onclick="window.location.href='register.html'">
+                            Hisob yaratish
+                        </button>
+                    </p>
+
+                </div>
+
+                <p class="copyright">
+                    © 2026 SIMSIZ. Barcha huquqlar himoyalangan.
+                </p>
+
+            </div>
+        </div>
+
+    </section>
+</main>
+
+<script>
+    function togglePassword(inputId, btn) {
+        const input = document.getElementById(inputId);
+        if (input.type === "password") {
+            input.type = "text";
+            btn.textContent = "Yashirish";
+        } else {
+            input.type = "password";
+            btn.textContent = "Ko‘rish";
+        }
+    }
+
+    document.getElementById("login-form").addEventListener("submit", function(e) {
+        e.preventDefault();
+        alert("Sinov rejimi: Backend hali ulanmagan!");
+    });
+</script>
+
+</body>
+</html>

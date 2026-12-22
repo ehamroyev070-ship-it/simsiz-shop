@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIMSIZ | Вход</title>
+    <link rel="stylesheet" href="../../CSS/login.css">
+</head>
+<body>
+
+<header class="topbar">
+    <a href="index.html" class="logo">
+        <img src="../../Photo/logo/SIMSIZ Mobil Tech Logo.png" alt="SIMSIZ">
+    </a>
+    <a href="index.html" class="back-link">← Вернуться в магазин</a>
+</header>
+
+<main class="page">
+    <section class="auth-card">
+
+        <!-- ЛЕВАЯ СТОРОНА: ВИЗУАЛЬНАЯ ПАНЕЛЬ -->
+        <div class="visual-panel">
+            <div class="visual-content">
+                <span class="eyebrow">МОБИЛЬНЫЕ ТЕХНОЛОГИИ SIMSIZ</span>
+
+                <h1>
+                    Добро<br>пожаловать!
+                </h1>
+
+                <p>
+                    Ваши любимые технологии ждут вас.
+                    Войдите в аккаунт и откройте новые возможности.
+                </p>
+
+                <div class="visual-features">
+                    <div><span>✓</span> Качественные устройства</div>
+                    <div><span>✓</span> Надёжная покупка</div>
+                    <div><span>✓</span> Специальные предложения</div>
+                </div>
+            </div>
+
+            <div class="device-art">
+                <div class="circle circle-one"></div>
+                <div class="circle circle-two"></div>
+
+                <div class="phone-art">
+                    <div class="phone-camera"></div>
+                    <div class="phone-screen">
+                        <span>SIMSIZ</span>
+                        <div class="screen-wifi">⌁</div>
+                        <small>Технологии для всех</small>
+                    </div>
+                </div>
+
+                <div class="floating-item item-one">✦ Премиум качество</div>
+                <div class="floating-item item-two">⚡ Быстро и удобно</div>
+            </div>
+
+            <div class="visual-footer">
+                SIMSIZ — ЦЕНТР МОБИЛЬНЫХ ТЕХНОЛОГИЙ
+            </div>
+        </div>
+
+        <!-- ПРАВАЯ СТОРОНА: ФОРМА -->
+        <div class="form-panel">
+            <div class="form-inner">
+
+                <div class="mobile-brand">
+                    <h2>SIMSIZ</h2>
+                    <span>ЦЕНТР МОБИЛЬНЫХ ТЕХНОЛОГИЙ</span>
+                </div>
+
+                <!-- LOGIN -->
+                <div class="form-view active" id="login-view">
+
+                    <div class="form-icon">↗</div>
+                    <span class="form-label">ЛИЧНЫЙ КАБИНЕТ</span>
+                    <h2>Добро пожаловать!</h2>
+
+                    <p class="form-description">
+                        Мы рады снова видеть вас.
+                        Введите свои данные, чтобы продолжить.
+                    </p>
+
+                    <form id="login-form">
+
+                        <div class="input-group">
+                            <label for="login-user">Email или номер телефона</label>
+                            <input
+                                id="login-user"
+                                type="text"
+                                placeholder="Введите email или номер телефона"
+                                autocomplete="username"
+                                required
+                            >
+                        </div>
+
+                        <div class="input-group">
+                            <label for="login-pass">Пароль</label>
+                            <div class="password-wrap">
+                                <input
+                                    id="login-pass"
+                                    type="password"
+                                    placeholder="Введите пароль"
+                                    autocomplete="current-password"
+                                    required
+                                >
+                                <button type="button" class="toggle-pass" onclick="togglePassword('login-pass', this)">
+                                    Показать
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="options">
+                            <label class="check-label">
+                                <input type="checkbox">
+                                Запомнить меня
+                            </label>
+
+                            <a href="#" class="forgot">
+                                Забыли пароль?
+                            </a>
+                        </div>
+
+                        <button type="submit" class="main-btn">
+                            Войти в аккаунт <span>→</span>
+                        </button>
+
+                    </form>
+
+                    <div class="separator">
+                        <span>ВПЕРВЫЕ В СЕМЬЕ SIMSIZ?</span>
+                    </div>
+
+                    <p class="bottom-text">
+                        Нет аккаунта?
+                        <button type="button" onclick="window.location.href='register.html'">
+                            Создать аккаунт
+                        </button>
+                    </p>
+
+                </div>
+
+                <p class="copyright">
+                    © 2026 SIMSIZ. Все права защищены.
+                </p>
+
+            </div>
+        </div>
+
+    </section>
+</main>
+
+<script>
+    function togglePassword(inputId, btn) {
+        const input = document.getElementById(inputId);
+        if (input.type === "password") {
+            input.type = "text";
+            btn.textContent = "Скрыть";
+        } else {
+            input.type = "password";
+            btn.textContent = "Показать";
+        }
+    }
+
+    document.getElementById("login-form").addEventListener("submit", function(e) {
+        e.preventDefault();
+        alert("Тестовый режим: Backend ещё не подключён!");
+    });
+</script>
+
+</body>
+</html>

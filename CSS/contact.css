@@ -1,0 +1,100 @@
+/* CONTACT PAGE */
+.contact-page {
+    padding: 60px 7%;
+    text-align: center;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.contact-page h1 {
+    font-size: 34px;
+    margin: 10px 0;
+    color: #0f172a;
+    font-weight: 800;
+}
+
+.contact-page > p {
+    color: #64748b;
+    margin-bottom: 35px;
+    font-size: 14px;
+}
+
+/* 3 ta aloqa kartochkasi (Telefon, Telegram, Instagram) */
+.contact-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.c-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 28px 20px;
+    color: #0f172a;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+.c-card:hover {
+    transform: translateY(-4px);
+    border-color: #246bff;
+    box-shadow: 0 10px 22px rgba(36, 107, 255, 0.14);
+}
+
+/* Dumaloq ko'k SVG ikonkalar */
+.c-card .social-circle {
+    width: 56px;
+    height: 56px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #edf3ff;
+    color: #246bff;
+    border: 1px solid #dbeafe;
+    transition: all 0.25s ease;
+}
+
+.c-card .social-circle svg {
+    width: 24px;
+    height: 24px;
+}
+
+.c-card:hover .social-circle {
+    background: #246bff;
+    color: #ffffff;
+    border-color: #246bff;
+}
+
+.c-card h3 {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: #0f172a;
+}
+
+.c-card p {
+    font-size: 14px;
+    color: #246bff;
+    font-weight: 600;
+}
+
+/* Telefon ekranlari uchun */
+@media (max-width: 768px) {
+    .contact-page {
+        padding: 40px 5%;
+    }
+
+    .contact-cards {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+}

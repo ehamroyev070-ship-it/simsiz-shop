@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIMSIZ | Регистрация</title>
+    <link rel="stylesheet" href="../../CSS/register.css">
+</head>
+<body>
+
+<header class="topbar">
+    <a href="index.html" class="logo">
+        <img src="../../Photo/logo/SIMSIZ Mobil Tech Logo.png" alt="SIMSIZ">
+    </a>
+    <a href="index.html" class="back-link">← Вернуться в магазин</a>
+</header>
+
+<main class="page">
+    <section class="auth-card">
+
+        <!-- ЛЕВАЯ СТОРОНА: ВИЗУАЛЬНАЯ ПАНЕЛЬ -->
+        <div class="visual-panel">
+            <div class="visual-content">
+                <span class="eyebrow">МОБИЛЬНЫЕ ТЕХНОЛОГИИ SIMSIZ</span>
+
+                <h1>
+                    Присоединяйтесь<br>к нашей<br>семье!
+                </h1>
+
+                <p>
+                    Создайте аккаунт SIMSIZ и пользуйтесь
+                    ещё более удобными возможностями покупок.
+                </p>
+
+                <div class="visual-features">
+                    <div><span>✓</span> Качественные устройства</div>
+                    <div><span>✓</span> Надёжная покупка</div>
+                    <div><span>✓</span> Специальные предложения</div>
+                </div>
+            </div>
+
+            <div class="device-art">
+                <div class="circle circle-one"></div>
+                <div class="circle circle-two"></div>
+
+                <div class="phone-art">
+                    <div class="phone-camera"></div>
+                    <div class="phone-screen">
+                        <span>SIMSIZ</span>
+                        <div class="screen-wifi">⚡</div>
+                        <small>Технологии для всех</small>
+                    </div>
+                </div>
+
+                <div class="floating-item item-one">✦ Премиум качество</div>
+                <div class="floating-item item-two">⚡ Быстро и удобно</div>
+            </div>
+
+            <div class="visual-footer">
+                SIMSIZ — ЦЕНТР МОБИЛЬНЫХ ТЕХНОЛОГИЙ
+            </div>
+        </div>
+
+        <!-- ПРАВАЯ СТОРОНА: ФОРМА -->
+        <div class="form-panel">
+            <div class="form-inner">
+
+                <div class="mobile-brand">
+                    <h2>SIMSIZ</h2>
+                    <span>ЦЕНТР МОБИЛЬНЫХ ТЕХНОЛОГИЙ</span>
+                </div>
+
+                <!-- REGISTER -->
+                <div class="form-view active" id="register-view">
+
+                    <div class="form-icon">✦</div>
+                    <span class="form-label">ПРИСОЕДИНЯЙТЕСЬ К НАМ</span>
+                    <h2>Создать аккаунт</h2>
+
+                    <p class="form-description">
+                        Добро пожаловать в семью SIMSIZ!
+                        Создайте аккаунт и воспользуйтесь отличными возможностями.
+                    </p>
+
+                    <form id="register-form">
+
+                        <div class="input-group">
+                            <label for="reg-name">Имя и фамилия</label>
+                            <input
+                                id="reg-name"
+                                type="text"
+                                placeholder="Введите имя и фамилию"
+                                autocomplete="name"
+                                required
+                            >
+                        </div>
+
+                        <div class="input-group">
+                            <label for="reg-phone">Номер телефона</label>
+                            <input
+                                id="reg-phone"
+                                type="tel"
+                                placeholder="+998 90 123 45 67"
+                                autocomplete="tel"
+                                required
+                            >
+                        </div>
+
+                        <div class="input-group">
+                            <label for="reg-email">Электронная почта</label>
+                            <input
+                                id="reg-email"
+                                type="email"
+                                placeholder="Введите электронную почту"
+                                autocomplete="email"
+                                required
+                            >
+                        </div>
+
+                        <div class="input-group">
+                            <label for="reg-pass">Создайте пароль</label>
+                            <div class="password-wrap">
+                                <input
+                                    id="reg-pass"
+                                    type="password"
+                                    placeholder="Минимум 8 символов"
+                                    minlength="8"
+                                    autocomplete="new-password"
+                                    required
+                                >
+                                <button type="button" class="toggle-pass" onclick="togglePassword('reg-pass', this)">
+                                    Показать
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="reg-pass-confirm">Подтвердите пароль</label>
+                            <div class="password-wrap">
+                                <input
+                                    id="reg-pass-confirm"
+                                    type="password"
+                                    placeholder="Повторите пароль"
+                                    minlength="8"
+                                    autocomplete="new-password"
+                                    required
+                                >
+                                <button type="button" class="toggle-pass" onclick="togglePassword('reg-pass-confirm', this)">
+                                    Показать
+                                </button>
+                            </div>
+                        </div>
+
+                        <label class="terms">
+                            <input type="checkbox" required>
+                            <span>Я согласен с условиями использования</span>
+                        </label>
+
+                        <button type="submit" class="main-btn">
+                            Создать аккаунт <span>→</span>
+                        </button>
+
+                    </form>
+
+                    <div class="separator">
+                        <span>УЖЕ ЗАРЕГИСТРИРОВАНЫ?</span>
+                    </div>
+
+                    <p class="bottom-text">
+                        Есть аккаунт?
+                        <button type="button" onclick="window.location.href='login.html'">
+                            Войти в аккаунт
+                        </button>
+                    </p>
+
+                </div>
+
+                <p class="copyright">
+                    © 2026 SIMSIZ. Все права защищены.
+                </p>
+
+            </div>
+        </div>
+
+    </section>
+</main>
+
+<script>
+    function togglePassword(inputId, btn) {
+        const input = document.getElementById(inputId);
+        if (input.type === "password") {
+            input.type = "text";
+            btn.textContent = "Скрыть";
+        } else {
+            input.type = "password";
+            btn.textContent = "Показать";
+        }
+    }
+
+    document.getElementById("register-form").addEventListener("submit", function(e) {
+        e.preventDefault();
+        const pass1 = document.getElementById("reg-pass").value;
+        const pass2 = document.getElementById("reg-pass-confirm").value;
+
+        if (pass1 !== pass2) {
+            alert("Пароли не совпадают!");
+            return;
+        }
+
+        alert("Тестовый режим: Backend ещё не подключён!");
+    });
+</script>
+
+</body>
+</html>

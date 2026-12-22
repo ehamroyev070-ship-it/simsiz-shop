@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIMSIZ | Ro‘yxatdan o‘tish</title>
+    <link rel="stylesheet" href="../CSS/register.css">
+</head>
+<body>
+
+<header class="topbar">
+    <a href="index.html" class="logo">
+        <img src="../Photo/logo/SIMSIZ Mobil Tech Logo.png" alt="SIMSIZ">
+    </a>
+    <a href="index.html" class="back-link">← Do‘konga qaytish</a>
+</header>
+
+<main class="page">
+    <section class="auth-card">
+
+        <!-- CHAP TOMON: VIZUAL PANEL -->
+        <div class="visual-panel">
+            <div class="visual-content">
+                <span class="eyebrow">SIMSIZ MOBIL TEXNOLOGIYALAR</span>
+
+                <h1>
+                    Bizning<br>oilamizga<br>qo‘shiling!
+                </h1>
+
+                <p>
+                    SIMSIZ hisobini yarating va yanada qulay xarid
+                    imkoniyatlaridan foydalaning.
+                </p>
+
+                <div class="visual-features">
+                    <div><span>✓</span> Sifatli qurilmalar</div>
+                    <div><span>✓</span> Ishonchli xarid</div>
+                    <div><span>✓</span> Maxsus takliflar</div>
+                </div>
+            </div>
+
+            <div class="device-art">
+                <div class="circle circle-one"></div>
+                <div class="circle circle-two"></div>
+
+                <div class="phone-art">
+                    <div class="phone-camera"></div>
+                    <div class="phone-screen">
+                        <span>SIMSIZ</span>
+                        <div class="screen-wifi">⚡</div>
+                        <small>Texnologiya barcha uchun</small>
+                    </div>
+                </div>
+
+                <div class="floating-item item-one">✦ Premium sifat</div>
+                <div class="floating-item item-two">⚡ Tez va qulay</div>
+            </div>
+
+            <div class="visual-footer">
+                SIMSIZ — MOBIL TEXNOLOGIYALAR MARKAZI
+            </div>
+        </div>
+
+        <!-- O'NG TOMON: FORMA PANELI -->
+        <div class="form-panel">
+            <div class="form-inner">
+
+                <div class="mobile-brand">
+                    <h2>SIMSIZ</h2>
+                    <span>MOBIL TEXNOLOGIYALAR MARKAZI</span>
+                </div>
+
+                <!-- REGISTER -->
+                <div class="form-view active" id="register-view">
+
+                    <div class="form-icon">✦</div>
+                    <span class="form-label">BIZNING OILAMIZGA QO‘SHILING</span>
+                    <h2>Hisob yaratish</h2>
+
+                    <p class="form-description">
+                        SIMSIZ oilasiga xush kelibsiz!
+                        Hisob yarating va ajoyib imkoniyatlardan foydalaning.
+                    </p>
+
+                    <form id="register-form">
+
+                        <div class="input-group">
+                            <label for="reg-name">Ism va familiya</label>
+                            <input
+                                id="reg-name"
+                                type="text"
+                                placeholder="Ism va familiyangizni kiriting"
+                                autocomplete="name"
+                                required
+                            >
+                        </div>
+
+                        <div class="input-group">
+                            <label for="reg-phone">Telefon raqami</label>
+                            <input
+                                id="reg-phone"
+                                type="tel"
+                                placeholder="+998 90 123 45 67"
+                                autocomplete="tel"
+                                required
+                            >
+                        </div>
+
+                        <div class="input-group">
+                            <label for="reg-email">Elektron pochta</label>
+                            <input
+                                id="reg-email"
+                                type="email"
+                                placeholder="Elektron pochtangizni kiriting"
+                                autocomplete="email"
+                                required
+                            >
+                        </div>
+
+                        <div class="input-group">
+                            <label for="reg-pass">Parol yarating</label>
+                            <div class="password-wrap">
+                                <input
+                                    id="reg-pass"
+                                    type="password"
+                                    placeholder="Kamida 8 ta belgi"
+                                    minlength="8"
+                                    autocomplete="new-password"
+                                    required
+                                >
+                                <button type="button" class="toggle-pass" onclick="togglePassword('reg-pass', this)">
+                                    Ko‘rish
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="reg-pass-confirm">Parolni tasdiqlang</label>
+                            <div class="password-wrap">
+                                <input
+                                    id="reg-pass-confirm"
+                                    type="password"
+                                    placeholder="Parolni qayta kiriting"
+                                    minlength="8"
+                                    autocomplete="new-password"
+                                    required
+                                >
+                                <button type="button" class="toggle-pass" onclick="togglePassword('reg-pass-confirm', this)">
+                                    Ko‘rish
+                                </button>
+                            </div>
+                        </div>
+
+                        <label class="terms">
+                            <input type="checkbox" required>
+                            <span>Foydalanish shartlariga roziman</span>
+                        </label>
+
+                        <button type="submit" class="main-btn">
+                            Hisob yaratish <span>→</span>
+                        </button>
+
+                    </form>
+
+                    <div class="separator">
+                        <span>AVVAL RO‘YXATDAN O‘TGANMISIZ?</span>
+                    </div>
+
+                    <p class="bottom-text">
+                        Hisobingiz bormi?
+                        <button type="button" onclick="window.location.href='login.html'">
+                            Hisobga kirish
+                        </button>
+                    </p>
+
+                </div>
+
+                <p class="copyright">
+                    © 2026 SIMSIZ. Barcha huquqlar himoyalangan.
+                </p>
+
+            </div>
+        </div>
+
+    </section>
+</main>
+
+<script>
+    function togglePassword(inputId, btn) {
+        const input = document.getElementById(inputId);
+        if (input.type === "password") {
+            input.type = "text";
+            btn.textContent = "Yashirish";
+        } else {
+            input.type = "password";
+            btn.textContent = "Ko‘rish";
+        }
+    }
+
+    document.getElementById("register-form").addEventListener("submit", function(e) {
+        e.preventDefault();
+        const pass1 = document.getElementById("reg-pass").value;
+        const pass2 = document.getElementById("reg-pass-confirm").value;
+
+        if (pass1 !== pass2) {
+            alert("Parollar bir-biriga mos kelmayapti!");
+            return;
+        }
+
+        alert("Sinov rejimi: Backend hali ulanmagan!");
+    });
+</script>
+
+</body>
+</html>
