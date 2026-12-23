@@ -1,3 +1,6 @@
+// Backend server manzili (ngrok)
+const API_URL = "https://bakeshop-silent-tusk.ngrok-free.dev";
+
 // 1. Telegram Mini App ni ishga tushirish va to'liq ekranga yoyish
 const tg = window.Telegram?.WebApp;
 if (tg) {
@@ -16,6 +19,7 @@ const translations = {
         nav_contact: "Bog‘lanish",
         btn_login: "Kirish",
         btn_register: "Ro‘yxatdan o‘tish",
+        default_user: "Foydalanuvchi",
         hero_tag: "SIMSIZ MOBIL QURILMALAR MARKAZI",
         hero_title: "Texnologiya <span>siz uchun!</span>",
         hero_desc: "Eng zamonaviy smartfonlar, noutbuklar va aksessuarlar. Sifat, ishonch va qulay xarid — barchasi bir joyda!",
@@ -68,6 +72,7 @@ const translations = {
         nav_contact: "Контакты",
         btn_login: "Войти",
         btn_register: "Регистрация",
+        default_user: "Пользователь",
         hero_tag: "ЦЕНТР МОБИЛЬНЫХ УСТРОЙСТВ SIMSIZ",
         hero_title: "Технологии <span>для вас!</span>",
         hero_desc: "Самые современные смартфоны, ноутбуки и аксессуары. Качество, надежность и удобная покупка — всё в одном месте!",
@@ -141,6 +146,7 @@ function applyLanguage(lang) {
     }
 
     updateCart();
+    loadUserProfile();
 }
 
 function toggleLang() {
@@ -290,5 +296,25 @@ if (searchInput) {
     });
 }
 
-// Sahifa ochilganda saqlangan tilni qo'llash
+// 7. Foydalanuvchi profilini yuklash (Telegram yoki sinov rejimidan)
+function loadUserProfile() {
+    const userNameEl = document.querySelector(".user-name");
+    if (!userNameEl) return;
+
+    const dict = translations[currentLang];
+
+    // 1. Agar Telegram ichida ochilgan bo'lsa
+    const tgUser = tg?.initDataUnsafe?.user;
+    if (tgUser) {
+        const fullName = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ");
+        userNameEl.textContent = fullName || tgUser.username || dict.default_user;
+        return;
+    }
+
+    // 2. Agar brauzerda (sinov rejimida) bo'lsa, localStorage dan oladi
+    const savedName = localStorage.getItem("simsiz_user_name");
+    userNameEl.textContent = savedName || dict.default_user;
+}
+
+// Sahifa ochilganda tilni va profilni ishga tushirish
 applyLanguage(currentLang);

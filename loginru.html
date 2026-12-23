@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SIMSIZ | Вход</title>
     <link rel="stylesheet" href="../../CSS/login.css">
+    <!-- Telegram Mini App SDK -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
 
@@ -152,6 +154,13 @@
 </main>
 
 <script>
+    // Запускаем Telegram WebApp
+    const tg = window.Telegram ? window.Telegram.WebApp : null;
+    if (tg) {
+        tg.ready();
+        tg.expand();
+    }
+
     function togglePassword(inputId, btn) {
         const input = document.getElementById(inputId);
         if (input.type === "password") {
@@ -163,9 +172,41 @@
         }
     }
 
-    document.getElementById("login-form").addEventListener("submit", function(e) {
+    document.getElementById("login-form").addEventListener("submit", async function(e) {
         e.preventDefault();
-        alert("Тестовый режим: Backend ещё не подключён!");
+
+        const initData = tg ? tg.initData : "";
+        const loginValue = document.getElementById("login-user").value.trim();
+
+        try {
+            const response = await fetch("https://bakeshop-silent-tusk.ngrok-free.dev/api/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "ngrok-skip-browser-warning": "true"
+                },
+                body: JSON.stringify({
+                    initData: initData,
+                    login: loginValue,
+                    password: document.getElementById("login-pass").value
+                })
+            });
+
+            const data = await response.json();
+
+            if (data.ok) {
+                const finalName = data.user?.first_name || loginValue;
+                localStorage.setItem("simsiz_user_name", finalName);
+                localStorage.setItem("simsiz_lang", "ru");
+                alert("Добро пожаловать, " + finalName + "!");
+                window.location.href = "index2-ru.html";
+            } else {
+                alert("Ошибка: " + (data.error || "Не удалось подтвердить данные"));
+            }
+        } catch (err) {
+            console.error("Ошибка backend:", err);
+            alert("Не удалось связаться с сервером. Проверьте, запущены ли backend (node index.js) и ngrok!");
+        }
     });
 </script>
 
