@@ -1,12 +1,152 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uz">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="CSS/about.css">
+    <title>Biz haqimizda — SIMSIZ</title>
+    <link rel="stylesheet" href="steyle.css">
+    <link rel="stylesheet" href="about.css">
 </head>
 <body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <a href="index.html" class="logo">
+            <img src="Photo/logo/Gemini_Generated_Image_b6cc4f1ae96c7e35.jpeg" alt="SIMSIZ Logo">
+        </a>
+
+        <nav class="navbar">
+            <a href="index.html" data-i18n="nav_home">Bosh sahifa</a>
+            <a href="index.html#catalog" data-i18n="nav_catalog">Katalog</a>
+            <a href="index.html#discount" data-i18n="nav_discount">Aksiyalar</a>
+            <a href="details.html" data-i18n="nav_faq">Savollar</a>
+            <a href="about.html" class="active" data-i18n="nav_about">Biz haqimizda</a>
+            <a href="contact.html" data-i18n="nav_contact">Bog‘lanish</a>
+        </nav>
+
+        <div class="header-actions">
+            <button type="button" class="lang-btn" id="lang-btn" onclick="toggleLang()">RU</button>
+            <button type="button" class="profile-btn" onclick="openProfileDrawer()">
+                <span>👤</span>
+                <span class="user-name" id="header-user-name" data-i18n="default_user">Foydalanuvchi</span>
+            </button>
+            <button type="button" class="cart-btn" onclick="showCart()">
+                🛒 <span id="cart-count">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ABOUT HERO -->
+    <section class="about-hero">
+        <div class="about-hero-inner">
+            <span class="about-eyebrow">SIMSIZ • SINCE 2012</span>
+            <h1>Biz haqimizda</h1>
+            <p>
+                2012-yildan beri mijozlarga zamonaviy smartfonlar, ishonchli aksessuarlar va
+                sifatli xizmatni taqdim etib kelayotgan mobil qurilmalar markazi.
+                Asosiy maqsadimiz — sifat, halol narx va qulay xarid.
+            </p>
+            <div class="about-hero-actions">
+                <a href="index.html#catalog" class="primary-btn">Katalogni ko‘rish →</a>
+                <a href="contact.html" class="secondary-btn">Bog‘lanish</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATISTIKA -->
+    <section class="about-stats-section">
+        <div class="about-stats-grid">
+            <div class="about-stat-card">
+                <h3>2012</h3>
+                <p>Tashkil topgan yil</p>
+            </div>
+            <div class="about-stat-card">
+                <h3>1000+</h3>
+                <p>Mahsulot turlari</p>
+            </div>
+            <div class="about-stat-card">
+                <h3>100%</h3>
+                <p>Original va ishonchli</p>
+            </div>
+            <div class="about-stat-card">
+                <h3>08:00 – 22:00</h3>
+                <p>Har kungi ish vaqtimiz</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- BIZNING TARIX VA QADRIYATLAR -->
+    <section class="about-story">
+        <div class="story-card">
+            <span class="small-title">BIZNING YO‘LIMIZ</span>
+            <h2>SIMSIZ — ishonchli tanlov!</h2>
+            <p>
+                Chelak shahrida faoliyat boshlagan kichik do‘kondan bugungi kunda chakana va ulgurji
+                savdo qiluvchi zamonaviy mobil qurilmalar markaziga aylandik. Biz uchun har bir
+                mijozning ishonchi muhim — shuning uchun har bir mahsulotni sinchkovlik bilan
+                tanlaymiz va kafolat bilan taqdim etamiz.
+            </p>
+            <p>
+                Bugun siz do‘konimizga tashrif buyurishingiz yoki onlayn veb-sayt va Telegram
+                kanalimiz (@simsiz6009) orqali qulay tarzda buyurtma berishingiz mumkin.
+            </p>
+        </div>
+
+        <div class="values-grid">
+            <div class="value-card">
+                <span class="value-icon">🛡️</span>
+                <h3>Rasmiy kafolat</h3>
+                <p>Barcha smartfon va aksessuarlar tekshirilgan va ishonchli kafolat bilan beriladi.</p>
+            </div>
+            <div class="value-card">
+                <span class="value-icon">⚡</span>
+                <h3>Tez xizmat</h3>
+                <p>Buyurtmalarni qisqa fursatda rasmiylashtirish va tezkor yetkazib berish.</p>
+            </div>
+            <div class="value-card">
+                <span class="value-icon">💎</span>
+                <h3>Sifatli tanlov</h3>
+                <p>Faqat ommabop va o‘zini oqlagan brendlar: Xiaomi, Samsung, Honor, Apple, Tecno, Infinix.</p>
+            </div>
+            <div class="value-card">
+                <span class="value-icon">🤝</span>
+                <h3>Doimiy yordam</h3>
+                <p>Qurilma tanlashdan tortib sozlashgacha — mijozlarga har doim yordam beramiz.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- QULAYLIKLAR / BIZ BILAN BOG'LANISH -->
+    <section class="about-cta-banner">
+        <div>
+            <span class="about-eyebrow">SAVOLLARINGIZ BORMI?</span>
+            <h2>Sizga kerakli qurilmani birga tanlaymiz</h2>
+            <p>Har kuni 08:00 – 22:00 oralig‘ida xizmatdamiz.</p>
+        </div>
+        <a href="contact.html" class="primary-btn">Bog‘lanish →</a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <img src="Photo/logo/Gemini_Generated_Image_b6cc4f1ae96c7e35.jpeg" alt="SIMSIZ Logo">
+                <p data-i18n="footer_sub">Mobil Qurilmalar Markazi • Since 2012</p>
+            </div>
+            <div class="footer-links">
+                <a href="index.html" data-i18n="nav_home">Bosh sahifa</a>
+                <a href="index.html#catalog" data-i18n="nav_catalog">Katalog</a>
+                <a href="details.html" data-i18n="nav_faq">Savollar</a>
+                <a href="about.html" data-i18n="nav_about">Biz haqimizda</a>
+                <a href="contact.html" data-i18n="nav_contact">Bog‘lanish</a>
+            </div>
+            <div class="footer-contacts">
+                <a href="https://t.me/simsiz6009" target="_blank">Telegram: @simsiz6009</a>
+            </div>
+        </div>
+        <p class="copyright" data-i18n="copyright">© 2026 SIMSIZ. Barcha huquqlar himoyalangan.</p>
+    </footer>
+
     <script src="script.js"></script>
 </body>
 </html>

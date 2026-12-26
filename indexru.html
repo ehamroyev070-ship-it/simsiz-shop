@@ -5,121 +5,392 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="SIMSIZ — Центр мобильных устройств">
     <title>SIMSIZ | Центр мобильных устройств</title>
-    <link rel="stylesheet" href="../../CSS/steyle.css">
+    <link rel="stylesheet" href="steyle.css">
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+    <style>
+        /* HEADER КНОПКИ */
+        .header-actions { display: flex; align-items: center; gap: 10px; }
+        .lang-btn, .cart-btn, .profile-btn {
+            height: 42px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-sizing: border-box;
+        }
+        .lang-btn {
+            min-width: 46px;
+            padding: 0 12px;
+            background: #ffffff;
+            color: #337418;
+            border: 1.5px solid #337418;
+        }
+        .lang-btn:hover { background: #337418; color: #FFFE2E; }
+        .cart-btn {
+            gap: 8px;
+            padding: 0 14px;
+            background: #f0f5eb;
+            color: #337418;
+            border: 1.5px solid #cfe0c3;
+        }
+        .cart-btn:hover { background: #e1edd6; }
+        .profile-btn {
+            gap: 8px;
+            padding: 0 14px;
+            background: #f0f5eb;
+            color: #0A0C09;
+            border: 1.5px solid #cfe0c3;
+        }
+        .profile-btn:hover { background: #e1edd6; }
+        #cart-count { font-size: 15px; font-weight: 700; line-height: 1; color: #337418; }
+
+        /* КАТАЛОГ */
+        .catalog-drawer-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 12, 9, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 1200;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 80px 16px 24px;
+            overflow-y: auto;
+        }
+        .catalog-drawer-overlay.open { display: flex; }
+        .catalog-drawer {
+            background: #ffffff;
+            color: #0A0C09;
+            width: 100%;
+            max-width: 760px;
+            border-radius: 20px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+        }
+        .cat-drawer-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 22px;
+            background: #0A0C09;
+            color: #FFFE2E;
+        }
+        .cat-drawer-header h3 { margin: 0; font-size: 18px; }
+        .cat-close-btn {
+            background: rgba(255, 254, 46, 0.16);
+            color: #FFFE2E;
+            border: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        .cat-drawer-body { padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+        .cat-accordion { border: 1px solid #e2e8dc; border-radius: 14px; overflow: hidden; background: #f5f7f3; }
+        .cat-accordion-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 18px;
+            background: #ffffff;
+            border: none;
+            font-size: 16px;
+            font-weight: 700;
+            color: #0A0C09;
+            cursor: pointer;
+            text-align: left;
+        }
+        .cat-accordion-content { display: none; padding: 14px 18px 18px; border-top: 1px solid #e2e8dc; }
+        .cat-accordion.active .cat-accordion-content { display: block; }
+        .cat-accordion .arrow { transition: transform 0.2s ease; }
+        .cat-accordion.active .arrow { transform: rotate(180deg); }
+        .cat-items-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+        .cat-item-card {
+            background: #ffffff;
+            border: 1px solid #e2e8dc;
+            border-radius: 12px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .cat-item-card h4 { margin: 0; font-size: 15px; color: #0A0C09; }
+        .cat-item-card p { margin: 0; font-size: 13px; color: #6b7367; }
+        .cat-item-price { font-weight: 700; color: #337418; font-size: 15px; }
+        .cat-item-btn {
+            background: #337418;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 9px 10px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .cat-item-btn:hover { background: #0A0C09; color: #FFFE2E; }
+        .model-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+        .model-chip {
+            padding: 8px 14px;
+            border-radius: 20px;
+            border: 1px solid #cbd5c3;
+            background: #ffffff;
+            color: #0A0C09;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .model-chip.active { background: #337418; color: #FFFE2E; border-color: #337418; }
+
+        /* ПАНЕЛЬ ПРОФИЛЯ */
+        .profile-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 12, 9, 0.55);
+            backdrop-filter: blur(4px);
+            z-index: 1300;
+            display: none;
+            justify-content: flex-end;
+        }
+        .profile-overlay.open { display: flex; }
+        .profile-panel {
+            width: 100%;
+            max-width: 390px;
+            height: 100%;
+            background: #ffffff;
+            color: #0A0C09;
+            display: flex;
+            flex-direction: column;
+            box-shadow: -10px 0 35px rgba(0, 0, 0, 0.25);
+        }
+        .profile-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 20px;
+            background: #0A0C09;
+            color: #FFFE2E;
+        }
+        .profile-heading h2 { margin: 0; font-size: 18px; }
+        .profile-heading button {
+            background: rgba(255, 254, 46, 0.16);
+            color: #FFFE2E;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .profile-body { padding: 20px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 14px; }
+        .profile-view { display: none; flex-direction: column; gap: 12px; }
+        .profile-view.active { display: flex; }
+        .profile-card-info {
+            background: #f5f7f3;
+            border: 1px solid #e2e8dc;
+            border-radius: 14px;
+            padding: 16px;
+            text-align: center;
+        }
+        .profile-avatar {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: #337418;
+            color: #FFFE2E;
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+        }
+        .profile-card-info h3 { margin: 0; font-size: 17px; color: #0A0C09; }
+        .profile-card-info p { margin: 4px 0 0; font-size: 13px; color: #6b7367; }
+        .profile-menu-btn {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: 1px solid #e2e8dc;
+            background: #ffffff;
+            color: #0A0C09;
+            font-size: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            text-decoration: none;
+            box-sizing: border-box;
+        }
+        .profile-menu-btn:hover { background: #f0f5eb; border-color: #337418; }
+        .profile-menu-btn.danger { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
+        .profile-back-btn {
+            align-self: flex-start;
+            background: #f0f5eb;
+            color: #0A0C09;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .profile-input-group { display: flex; flex-direction: column; gap: 6px; }
+        .profile-input-group label { font-size: 13px; font-weight: 600; color: #4a5246; }
+        .profile-input-group input {
+            padding: 11px 12px;
+            border-radius: 10px;
+            border: 1px solid #cbd5c3;
+            font-size: 14px;
+            outline: none;
+        }
+        .profile-input-group input:focus { border-color: #337418; }
+        .profile-save-btn {
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            background: #337418;
+            color: #FFFE2E;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .faq-mini-item {
+            background: #f5f7f3;
+            border: 1px solid #e2e8dc;
+            border-radius: 12px;
+            padding: 12px 14px;
+        }
+        .faq-mini-item h4 { margin: 0 0 6px; font-size: 14px; color: #0A0C09; }
+        .faq-mini-item p { margin: 0; font-size: 13px; color: #4a5246; line-height: 1.45; }
+    </style>
 </head>
 <body>
 
     <!-- HEADER -->
     <header class="header">
-        <a href="index.html" class="logo">
-            <img src="../../Photo/logo/SIMSIZ Mobil Tech Logo.png" alt="SIMSIZ">
+        <a href="indexru.html" class="logo">
+            <img src="Photo/logo/Gemini_Generated_Image_b6cc4f1ae96c7e35.jpeg" alt="SIMSIZ">
         </a>
 
         <nav class="navbar">
-            <a href="index.html" class="active">Главная</a>
-            <a href="#catalog">Каталог</a>
+            <a href="indexru.html" class="active">Главная</a>
+            <a href="#" onclick="openCatalogDrawer(event)">Каталог</a>
             <a href="#discount">Акции</a>
-            <a href="details.html">Вопросы</a>
-            <a href="about.html">О нас</a>
-            <a href="contact.html">Контакты</a>
+            <a href="detailsru.html">Вопросы</a>
+            <a href="aboutru.html">О нас</a>
+            <a href="contactru.html">Контакты</a>
         </nav>
 
         <div class="header-actions">
-            <a href="../index.html" class="lang-btn">UZ</a>
-            <a href="login.html" class="login-btn">Войти</a>
-            <a href="register.html" class="register-btn">Регистрация</a>
-            <button class="cart-btn" onclick="showCart()">
-                🛒 <span id="cart-count">0</span>
+            <a href="index.html" class="lang-btn" style="text-decoration:none;">UZ</a>
+            <button class="profile-btn" type="button" onclick="openProfileDrawer()">
+                <span>👤</span>
+                <span class="user-name" id="header-user-name">Пользователь</span>
+            </button>
+            <button class="cart-btn" onclick="showCart()" aria-label="Корзина">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                </svg>
+                <span id="cart-count">0</span>
             </button>
         </div>
     </header>
 
-    <!-- HERO -->
-    <main>
-        <section class="hero">
-            <div class="hero-content">
-                <span class="hero-tag">ЦЕНТР МОБИЛЬНЫХ УСТРОЙСТВ SIMSIZ</span>
-
-                <h1>
-                    Технологии
-                    <span>для вас!</span>
-                </h1>
-
-                <p>
-                    Самые современные смартфоны, ноутбуки
-                    и аксессуары. Качество, надёжность и
-                    удобная покупка — всё в одном месте!
-                </p>
-
-                <div class="hero-buttons">
-                    <a href="#catalog" class="primary-btn">
-                        Смотреть каталог →
-                    </a>
-
-                    <a href="details.html" class="secondary-btn">
-                        Вопросы (FAQ)
-                    </a>
+    <!-- КАТАЛОГ -->
+    <div class="catalog-drawer-overlay" id="catalog-drawer-overlay" onclick="closeCatalogDrawer(event)">
+        <div class="catalog-drawer">
+            <div class="cat-drawer-header">
+                <h3>📂 Каталог — Аксессуары и Чехлы</h3>
+                <button class="cat-close-btn" onclick="hideCatalogDrawer()" type="button">✕</button>
+            </div>
+            <div class="cat-drawer-body">
+                <div class="cat-accordion active" id="acc-holders">
+                    <button class="cat-accordion-btn" type="button" onclick="toggleAccordion('acc-holders')">
+                        <span>🚗 Холдеры (Держатели)</span>
+                        <span class="arrow">▼</span>
+                    </button>
+                    <div class="cat-accordion-content">
+                        <div class="cat-items-grid">
+                            <div class="cat-item-card">
+                                <div>
+                                    <h4>Магнитный холдер</h4>
+                                    <p>Сильный магнит • Поворот 360°</p>
+                                </div>
+                                <div class="cat-item-price">45 000 сум</div>
+                                <button class="cat-item-btn" type="button" onclick="addToCart('Магнитный холдер', 45000)">🛒 В корзину</button>
+                            </div>
+                            <div class="cat-item-card">
+                                <div>
+                                    <h4>Зажимной холдер</h4>
+                                    <p>Автозажим • Надёжная фиксация</p>
+                                </div>
+                                <div class="cat-item-price">65 000 сум</div>
+                                <button class="cat-item-btn" type="button" onclick="addToCart('Зажимной холдер', 65000)">🛒 В корзину</button>
+                            </div>
+                            <div class="cat-item-card">
+                                <div>
+                                    <h4>Вакуумный холдер</h4>
+                                    <p>На стекло и торпеду</p>
+                                </div>
+                                <div class="cat-item-price">80 000 сум</div>
+                                <button class="cat-item-btn" type="button" onclick="addToCart('Вакуумный холдер', 80000)">🛒 В корзину</button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="hero-stats">
-                    <div>
-                        <h3>1000+</h3>
-                        <p>Товаров</p>
-                    </div>
-                    <div>
-                        <h3>100%</h3>
-                        <p>Надёжность</p>
-                    </div>
-                    <div>
-                        <h3>24/7</h3>
-                        <p>Поддержка</p>
+                <div class="cat-accordion" id="acc-cases">
+                    <button class="cat-accordion-btn" type="button" onclick="toggleAccordion('acc-cases')">
+                        <span>📱 Чехлы (По моделям)</span>
+                        <span class="arrow">▼</span>
+                    </button>
+                    <div class="cat-accordion-content">
+                        <p style="margin: 0 0 10px; font-size: 13px; color: #4a5246;">Выберите модель телефона:</p>
+                        <div class="model-chips">
+                            <button class="model-chip active" type="button" onclick="selectPhoneModel('Samsung A17', this)">Samsung A17</button>
+                            <button class="model-chip" type="button" onclick="selectPhoneModel('iPhone 16 Pro', this)">iPhone 16 Pro</button>
+                            <button class="model-chip" type="button" onclick="selectPhoneModel('Xiaomi 15', this)">Xiaomi 15</button>
+                            <button class="model-chip" type="button" onclick="selectPhoneModel('Honor X8d', this)">Honor X8d</button>
+                        </div>
+                        <div class="cat-items-grid" id="cases-grid"></div>
                     </div>
                 </div>
             </div>
+        </div>
+    </div>
 
+    <main>
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-content">
+                <span class="hero-tag" style="color: #FFFE2E;">ЦЕНТР МОБИЛЬНЫХ УСТРОЙСТВ SIMSIZ</span>
+                <h1>Технологии <span>для вас!</span></h1>
+                <p>Самые современные смартфоны, ноутбуки и аксессуары. Качество, надёжность и удобная покупка — всё в одном месте!</p>
+                <div class="hero-buttons">
+                    <a href="#" onclick="openCatalogDrawer(event)" class="primary-btn">Смотреть каталог →</a>
+                    <a href="detailsru.html" class="secondary-btn">Вопросы (FAQ)</a>
+                </div>
+                <div class="hero-stats">
+                    <div><h3>1000+</h3><p>Товаров</p></div>
+                    <div><h3>100%</h3><p>Надёжность</p></div>
+                    <div><h3>24/7</h3><p>Поддержка</p></div>
+                </div>
+            </div>
             <div class="hero-visual">
                 <div class="glow"></div>
                 <div class="phone">📱</div>
-                <div class="floating-card">
-                    <span>✦</span>
-                    Премиум технологии
-                </div>
-            </div>
-        </section>
-
-        <!-- SERVICES -->
-        <section class="services">
-            <div class="service-card">
-                <span>🚚</span>
-                <div>
-                    <h3>Быстрая доставка</h3>
-                    <p>Ваш заказ доставят быстро</p>
-                </div>
-            </div>
-
-            <div class="service-card">
-                <span>🛡️</span>
-                <div>
-                    <h3>Официальная гарантия</h3>
-                    <p>Надёжный сервис</p>
-                </div>
-            </div>
-
-            <div class="service-card">
-                <span>🎧</span>
-                <div>
-                    <h3>Постоянная помощь</h3>
-                    <p>Поддержка клиентов</p>
-                </div>
-            </div>
-
-            <div class="service-card">
-                <span>💳</span>
-                <div>
-                    <h3>Удобная оплата</h3>
-                    <p>Удобные способы оплаты</p>
-                </div>
+                <div class="floating-card"><span>✦</span>Премиум технологии</div>
             </div>
         </section>
 
@@ -131,13 +402,8 @@
                     <h2>Популярные товары</h2>
                     <p>Выберите нужное устройство</p>
                 </div>
-
                 <div class="search-box">
-                    <input
-                        type="search"
-                        id="search"
-                        placeholder="Поиск товара..."
-                    >
+                    <input type="search" id="search" placeholder="Поиск товара...">
                     <button onclick="searchProducts()">⌕</button>
                 </div>
             </div>
@@ -150,170 +416,92 @@
             </div>
 
             <div class="products" id="products">
-
                 <article class="product-card" data-category="Telefon">
-                    <div class="product-image">
-                        <span class="product-badge">TOP</span>
-                        <div class="product-emoji">📱</div>
-                    </div>
+                    <div class="product-image"><span class="product-badge">TOP</span><div class="product-emoji">📱</div></div>
                     <div class="product-info">
                         <span class="product-category">Apple</span>
                         <h3>iPhone 16 Pro</h3>
                         <p class="product-description">256 ГБ • Титан</p>
-                        <div class="product-bottom">
-                            <strong>16 000 000 сум</strong>
-                        </div>
-                        <button onclick="addToCart('iPhone 16 Pro', 16000000)">
-                            🛒 В корзину
-                        </button>
+                        <div class="product-bottom"><strong>16 000 000 сум</strong></div>
+                        <button onclick="addToCart('iPhone 16 Pro', 16000000)">🛒 В корзину</button>
                     </div>
                 </article>
-
                 <article class="product-card" data-category="Telefon">
-                    <div class="product-image">
-                        <div class="product-emoji">📱</div>
-                    </div>
+                    <div class="product-image"><div class="product-emoji">📱</div></div>
                     <div class="product-info">
                         <span class="product-category">Samsung</span>
                         <h3>Galaxy S25 Ultra</h3>
                         <p class="product-description">256 ГБ • Титан</p>
-                        <div class="product-bottom">
-                            <strong>17 500 000 сум</strong>
-                        </div>
-                        <button onclick="addToCart('Galaxy S25 Ultra', 17500000)">
-                            🛒 В корзину
-                        </button>
+                        <div class="product-bottom"><strong>17 500 000 сум</strong></div>
+                        <button onclick="addToCart('Galaxy S25 Ultra', 17500000)">🛒 В корзину</button>
                     </div>
                 </article>
-
-                <article class="product-card" data-category="Telefon">
-                    <div class="product-image">
-                        <span class="product-badge sale">SALE</span>
-                        <div class="product-emoji">📱</div>
-                    </div>
-                    <div class="product-info">
-                        <span class="product-category">Xiaomi</span>
-                        <h3>Xiaomi 15</h3>
-                        <p class="product-description">256 ГБ • Чёрный</p>
-                        <div class="product-bottom">
-                            <strong>9 500 000 сум</strong>
-                        </div>
-                        <button onclick="addToCart('Xiaomi 15', 9500000)">
-                            🛒 В корзину
-                        </button>
-                    </div>
-                </article>
-
                 <article class="product-card" data-category="Aksessuar">
-                    <div class="product-image">
-                        <div class="product-emoji">🎧</div>
-                    </div>
+                    <div class="product-image"><div class="product-emoji">🎧</div></div>
                     <div class="product-info">
                         <span class="product-category">Apple</span>
                         <h3>AirPods Pro</h3>
                         <p class="product-description">Беспроводные • Белые</p>
-                        <div class="product-bottom">
-                            <strong>2 500 000 сум</strong>
-                        </div>
-                        <button onclick="addToCart('AirPods Pro', 2500000)">
-                            🛒 В корзину
-                        </button>
+                        <div class="product-bottom"><strong>2 500 000 сум</strong></div>
+                        <button onclick="addToCart('AirPods Pro', 2500000)">🛒 В корзину</button>
                     </div>
                 </article>
-
-                <article class="product-card" data-category="Noutbuk">
-                    <div class="product-image">
-                        <div class="product-emoji">💻</div>
-                    </div>
-                    <div class="product-info">
-                        <span class="product-category">Apple</span>
-                        <h3>MacBook Air</h3>
-                        <p class="product-description">M4 • 16 ГБ</p>
-                        <div class="product-bottom">
-                            <strong>15 000 000 сум</strong>
-                        </div>
-                        <button onclick="addToCart('MacBook Air', 15000000)">
-                            🛒 В корзину
-                        </button>
-                    </div>
-                </article>
-
-                <article class="product-card" data-category="Aksessuar">
-                    <div class="product-image">
-                        <div class="product-emoji">⌚</div>
-                    </div>
-                    <div class="product-info">
-                        <span class="product-category">Apple</span>
-                        <h3>Apple Watch</h3>
-                        <p class="product-description">Умные часы</p>
-                        <div class="product-bottom">
-                            <strong>4 000 000 сум</strong>
-                        </div>
-                        <button onclick="addToCart('Apple Watch', 4000000)">
-                            🛒 В корзину
-                        </button>
-                    </div>
-                </article>
-
             </div>
-
-            <p id="empty-message" class="empty-message" hidden>
-                Товар не найден.
-            </p>
+            <p id="empty-message" class="empty-message" hidden>Товар не найден.</p>
         </section>
 
         <!-- DISCOUNT -->
         <section class="discount" id="discount">
             <div>
-                <span class="small-title">СПЕЦПРЕДЛОЖЕНИЕ</span>
+                <span class="small-title" style="color: #FFFE2E;">СПЕЦПРЕДЛОЖЕНИЕ</span>
                 <h2>Новые возможности<br>в мире технологий!</h2>
                 <p>Покупать с SIMSIZ ещё удобнее.</p>
-                <a href="#catalog" class="primary-btn">Купить →</a>
+                <a href="#" onclick="openCatalogDrawer(event)" class="primary-btn">Купить →</a>
             </div>
             <div class="gift">🎁</div>
         </section>
 
-        <!-- ABOUT -->
+        <!-- ABOUT / БРЕНДЫ ПАРТНЁРОВ / КАРТЫ -->
         <section class="about-section" id="about">
             <span class="since-badge">SINCE 2012</span>
             <h2>SIMSIZ — надёжный выбор!</h2>
             <p>
-                С 2012 года мы предлагаем клиентам современные мобильные устройства,
-                качественные аксессуары и надёжный сервис.
+                С 2012 года мы предлагаем клиентам современные мобильные устройства, качественные аксессуары
+                и надёжный сервис.
                 Время работы: <strong>Ежедневно 08:00 – 22:00</strong>.
             </p>
 
             <!-- БРЕНДЫ -->
             <div class="brands-grid">
                 <div class="brand-card">
-                    <img src="../../Photo/logo/Gemini_Generated_Image_268c7a1f13e27068-9.jpeg" alt="Redmi" loading="lazy">
+                    <img src="Photo/logo/Gemini_Generated_Image_9b73eb44c4c41bdf.jpeg" alt="Redmi" loading="lazy">
                 </div>
                 <div class="brand-card">
-                    <img src="../../Photo/logo/Gemini_Generated_Image_268c7a1f13e27068-8.jpeg" alt="Honor" loading="lazy">
+                    <img src="Photo/logo/Gemini_Generated_Image_9b73eb44c4c41bdf-2.jpeg" alt="Honor" loading="lazy">
                 </div>
                 <div class="brand-card">
-                    <img src="../../Photo/logo/Gemini_Generated_Image_268c7a1f13e27068.jpeg" alt="Samsung" loading="lazy">
+                    <img src="Photo/logo/Gemini_Generated_Image_9b73eb44c4c41bdf-3.jpeg" alt="Samsung" loading="lazy">
                 </div>
                 <div class="brand-card">
-                    <img src="../../Photo/logo/Gemini_Generated_Image_268c7a1f13e27068-6.jpeg" alt="Infinix" loading="lazy">
+                    <img src="Photo/logo/Gemini_Generated_Image_9b73eb44c4c41bdf-4.jpeg" alt="Infinix" loading="lazy">
                 </div>
                 <div class="brand-card">
-                    <img src="../../Photo/logo/Gemini_Generated_Image_268c7a1f13e27068-5.jpeg" alt="Tecno" loading="lazy">
+                    <img src="Photo/logo/Gemini_Generated_Image_9b73eb44c4c41bdf-5.jpeg" alt="Tecno" loading="lazy">
                 </div>
                 <div class="brand-card">
-                    <img src="../../Photo/logo/Gemini_Generated_Image_268c7a1f13e27068-4.jpeg" alt="Seven Saber" loading="lazy">
+                    <img src="Photo/logo/Gemini_Generated_Image_9b73eb44c4c41bdf-6.jpeg" alt="Seven Saber" loading="lazy">
                 </div>
                 <div class="brand-card">
-                    <img src="../../Photo/logo/Gemini_Generated_Image_268c7a1f13e27068-3.jpeg" alt="Remax" loading="lazy">
+                    <img src="Photo/logo/Gemini_Generated_Image_9b73eb44c4c41bdf-7.jpeg" alt="Remax" loading="lazy">
                 </div>
                 <div class="brand-card">
-                    <img src="../../Photo/logo/Gemini_Generated_Image_268c7a1f13e27068-2.jpeg" alt="Saiya" loading="lazy">
+                    <img src="Photo/logo/Gemini_Generated_Image_9b73eb44c4c41bdf-8.jpeg" alt="Saiya" loading="lazy">
                 </div>
                 <div class="brand-card">
-                    <img src="../../Photo/logo/Gemini_Generated_Image_7c1c30db98eb66b8.jpeg" alt="Unme" loading="lazy">
+                    <img src="Photo/logo/Gemini_Generated_Image_570d1a7eb51a022d.jpeg" alt="Unme" loading="lazy">
                 </div>
                 <div class="brand-card">
-                    <img src="../../Photo/logo/Gemini_Generated_Image_268c7a1f13e27068 copy.jpeg" alt="Jmary" loading="lazy">
+                    <img src="Photo/logo/Gemini_Generated_Image_9b73eb44c4c41bdf-9.jpeg" alt="Jmary" loading="lazy">
                 </div>
             </div>
 
@@ -363,7 +551,7 @@
                 </div>
             </div>
 
-            <a href="about.html" class="about-link">Подробнее о нас →</a>
+            <a href="aboutru.html" class="about-link">Подробнее о нас →</a>
         </section>
     </main>
 
@@ -371,30 +559,22 @@
     <footer class="footer">
         <div class="footer-content">
             <div class="footer-brand">
-                <a href="index.html">
-                    <img src="../../Photo/logo/SIMSIZ Mobil Tech Logo.png" alt="SIMSIZ Logo">
-                </a>
+                <a href="indexru.html"><img src="Photo/logo/Gemini_Generated_Image_b6cc4f1ae96c7e35.jpeg" alt="SIMSIZ Logo"></a>
                 <p>Центр мобильных устройств • Since 2012</p>
             </div>
-
             <div class="footer-links">
-                <a href="index.html">Главная</a>
-                <a href="#catalog">Каталог</a>
-                <a href="details.html">Вопросы</a>
-                <a href="about.html">О нас</a>
-                <a href="contact.html">Контакты</a>
+                <a href="indexru.html">Главная</a>
+                <a href="#" onclick="openCatalogDrawer(event)">Каталог</a>
+                <a href="detailsru.html">Вопросы</a>
+                <a href="aboutru.html">О нас</a>
+                <a href="contactru.html">Контакты</a>
             </div>
-
             <div class="footer-contacts">
                 <a href="tel:+998979106009">+998 97 910 60 09</a>
                 <a href="https://t.me/simsiz6009" target="_blank" rel="noopener noreferrer">Telegram</a>
-                <a href="https://www.instagram.com/simsiz_by_feruz?utm_source=ig_web_button_share_sheet&jplx=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer">Instagram</a>
             </div>
         </div>
-
-        <p class="copyright">
-            © 2026 SIMSIZ. Все права защищены.
-        </p>
+        <p class="copyright">© 2026 SIMSIZ. Все права защищены.</p>
     </footer>
 
     <!-- CART PANEL -->
@@ -404,18 +584,157 @@
                 <h2>Корзина</h2>
                 <button onclick="hideCart()">✕</button>
             </div>
-
             <div id="cart-items"></div>
-
             <div class="cart-total">
                 <h3>Итого: <span id="cart-total">0 сум</span></h3>
-                <button class="checkout-btn" onclick="sendOrderToBot()" style="width: 100%; border: none;">
-                    Оформить заказ
-                </button>
+                <button class="checkout-btn" onclick="sendOrderToBot()" style="width: 100%; border: none;">Оформить заказ</button>
             </div>
         </div>
     </div>
 
-    <script src="../../script.js"></script>
+    <!-- ПАНЕЛЬ ПРОФИЛЯ (RU) -->
+    <div class="profile-overlay" id="profile-overlay" onclick="closeProfileOverlay(event)">
+        <div class="profile-panel">
+            <div class="profile-heading">
+                <h2 id="profile-panel-title">Личный кабинет</h2>
+                <button type="button" onclick="hideProfileDrawer()">✕</button>
+            </div>
+            <div class="profile-body">
+                <div class="profile-view active" id="view-main">
+                    <div class="profile-card-info">
+                        <div class="profile-avatar" id="profile-avatar-letter">П</div>
+                        <h3 id="profile-full-name">Пользователь</h3>
+                        <p id="profile-phone-text">+998 -- --- -- --</p>
+                    </div>
+                    <button type="button" class="profile-menu-btn" onclick="switchProfileView('view-edit', 'Редактировать профиль')">
+                        <span>✏️ Редактировать данные</span><span>→</span>
+                    </button>
+                    <button type="button" class="profile-menu-btn" onclick="switchProfileView('view-faq', 'Частые вопросы (FAQ)')">
+                        <span>❓ Частые вопросы</span><span>→</span>
+                    </button>
+                    <a href="https://t.me/simsiz6009" target="_blank" rel="noopener noreferrer" class="profile-menu-btn">
+                        <span>🎧 Связаться с оператором</span><span>→</span>
+                    </a>
+                    <button type="button" class="profile-menu-btn danger" onclick="logoutUser()">
+                        <span>🚪 Выйти из аккаунта</span>
+                    </button>
+                </div>
+
+                <div class="profile-view" id="view-edit">
+                    <button type="button" class="profile-back-btn" onclick="switchProfileView('view-main', 'Личный кабинет')">← Назад</button>
+                    <div class="profile-input-group">
+                        <label for="edit-name">Имя и фамилия</label>
+                        <input type="text" id="edit-name" placeholder="Введите имя и фамилию">
+                    </div>
+                    <div class="profile-input-group">
+                        <label for="edit-phone">Номер телефона</label>
+                        <input type="tel" id="edit-phone" placeholder="+998 90 123 45 67">
+                    </div>
+                    <button type="button" class="profile-save-btn" onclick="saveProfileChanges()">Сохранить</button>
+                </div>
+
+                <div class="profile-view" id="view-faq">
+                    <button type="button" class="profile-back-btn" onclick="switchProfileView('view-main', 'Личный кабинет')">← Назад</button>
+                    <div class="faq-mini-item">
+                        <h4>Сколько занимает доставка?</h4>
+                        <p>Доставка по Челаку и Самарканду осуществляется в кратчайшие сроки.</p>
+                    </div>
+                    <div class="faq-mini-item">
+                        <h4>Какие способы оплаты доступны?</h4>
+                        <p>Наличные, Click, Payme и Uzum Bank.</p>
+                    </div>
+                    <div class="faq-mini-item">
+                        <h4>Есть ли гарантия?</h4>
+                        <p>Да, на все устройства и оригинальные аксессуары предоставляется гарантия.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        const casesData = {
+            "Samsung A17": [
+                { name: "Silicone Case (Чёрный)", desc: "Мягкое покрытие", price: 35000 },
+                { name: "Прозрачный Clear Case", desc: "Не желтеет TPU", price: 25000 },
+                { name: "Armor Shockproof", desc: "Ударопрочный", price: 55000 }
+            ],
+            "iPhone 16 Pro": [
+                { name: "MagSafe Silicone", desc: "С магнитным кольцом", price: 65000 },
+                { name: "Carbon Slim Case", desc: "Тонкий и прочный", price: 90000 }
+            ],
+            "Xiaomi 15": [
+                { name: "Matte Soft Touch", desc: "Не скользит в руке", price: 30000 },
+                { name: "Leather Case", desc: "Кожаный дизайн", price: 50000 }
+            ],
+            "Honor X8d": [
+                { name: "Silicone Pastel", desc: "Синий / Чёрный", price: 35000 },
+                { name: "Ring Stand Case", desc: "С кольцом-подставкой", price: 45000 }
+            ]
+        };
+
+        function openCatalogDrawer(e) {
+            if (e) e.preventDefault();
+            document.getElementById("catalog-drawer-overlay").classList.add("open");
+            renderCases("Samsung A17");
+        }
+        function hideCatalogDrawer() { document.getElementById("catalog-drawer-overlay").classList.remove("open"); }
+        function closeCatalogDrawer(e) { if (e.target.id === "catalog-drawer-overlay") hideCatalogDrawer(); }
+        function toggleAccordion(id) { document.getElementById(id).classList.toggle("active"); }
+        function selectPhoneModel(model, btn) {
+            document.querySelectorAll(".model-chip").forEach(c => c.classList.remove("active"));
+            btn.classList.add("active");
+            renderCases(model);
+        }
+        function renderCases(model) {
+            const grid = document.getElementById("cases-grid");
+            grid.innerHTML = (casesData[model] || []).map(item => `
+                <div class="cat-item-card">
+                    <div><h4>${model} — ${item.name}</h4><p>${item.desc}</p></div>
+                    <div class="cat-item-price">${item.price.toLocaleString("ru-RU")} сум</div>
+                    <button class="cat-item-btn" type="button" onclick="addToCart('${model} ${item.name}', ${item.price})">🛒 В корзину</button>
+                </div>
+            `).join("");
+        }
+
+        function openProfileDrawer() {
+            syncProfileData();
+            switchProfileView('view-main', 'Личный кабинет');
+            document.getElementById('profile-overlay').classList.add('open');
+        }
+        function hideProfileDrawer() { document.getElementById('profile-overlay').classList.remove('open'); }
+        function closeProfileOverlay(e) { if (e.target.id === 'profile-overlay') hideProfileDrawer(); }
+        function switchProfileView(viewId, title) {
+            document.querySelectorAll('.profile-view').forEach(v => v.classList.remove('active'));
+            document.getElementById(viewId).classList.add('active');
+            document.getElementById('profile-panel-title').textContent = title;
+        }
+        function syncProfileData() {
+            const name = localStorage.getItem('simsiz_user_name') || 'Пользователь';
+            const phone = localStorage.getItem('simsiz_user_phone') || '+998 -- --- -- --';
+            document.getElementById('header-user-name').textContent = name;
+            document.getElementById('profile-full-name').textContent = name;
+            document.getElementById('profile-phone-text').textContent = phone;
+            document.getElementById('profile-avatar-letter').textContent = name.charAt(0).toUpperCase();
+            document.getElementById('edit-name').value = name;
+            document.getElementById('edit-phone').value = localStorage.getItem('simsiz_user_phone') || '';
+        }
+        function saveProfileChanges() {
+            const newName = document.getElementById('edit-name').value.trim();
+            const newPhone = document.getElementById('edit-phone').value.trim();
+            if (newName) localStorage.setItem('simsiz_user_name', newName);
+            localStorage.setItem('simsiz_user_phone', newPhone);
+            syncProfileData();
+            switchProfileView('view-main', 'Личный кабинет');
+        }
+        function logoutUser() {
+            localStorage.removeItem('simsiz_user_name');
+            localStorage.removeItem('simsiz_user_phone');
+            localStorage.removeItem('simsiz_user_email');
+            window.location.href = 'loginru.html';
+        }
+        syncProfileData();
+    </script>
 </body>
 </html>

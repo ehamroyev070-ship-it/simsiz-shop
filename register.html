@@ -12,9 +12,12 @@
 
 <header class="topbar">
     <a href="index.html" class="logo">
-        <img src="Photo/logo/SIMSIZ Mobil Tech Logo.png" alt="SIMSIZ">
+        <img src="Photo/logo/Gemini_Generated_Image_b6cc4f1ae96c7e35.jpeg" alt="SIMSIZ">
     </a>
-    <a href="index.html" class="back-link">← Do‘konga qaytish</a>
+    <div style="display: flex; align-items: center; gap: 10px;">
+        <a href="registarru.html" class="back-link">RU</a>
+        <a href="index.html" class="back-link">← Do‘konga qaytish</a>
+    </div>
 </header>
 
 <main class="page">
@@ -188,7 +191,6 @@
 </main>
 
 <script>
-    // Telegram WebApp ni ishga tushiramiz
     const tg = window.Telegram ? window.Telegram.WebApp : null;
     if (tg) {
         tg.ready();
@@ -206,7 +208,7 @@
         }
     }
 
-    document.getElementById("register-form").addEventListener("submit", async function(e) {
+    document.getElementById("register-form").addEventListener("submit", function(e) {
         e.preventDefault();
         const pass1 = document.getElementById("reg-pass").value;
         const pass2 = document.getElementById("reg-pass-confirm").value;
@@ -217,40 +219,12 @@
             return;
         }
 
-        // Ismni vaqtinchalik xotiraga saqlaymiz (index2.html da chiqishi uchun)
         localStorage.setItem("simsiz_user_name", userName);
+        localStorage.setItem("simsiz_user_phone", document.getElementById("reg-phone").value.trim());
+        localStorage.setItem("simsiz_user_email", document.getElementById("reg-email").value.trim());
+        localStorage.setItem("simsiz_lang", "uz");
 
-        const initData = tg ? tg.initData : "";
-
-        try {
-            const response = await fetch("https://bakeshop-silent-tusk.ngrok-free.dev/api/register", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    "ngrok-skip-browser-warning": "true"
-                },
-                body: JSON.stringify({
-                    initData: initData,
-                    name: userName,
-                    phone: document.getElementById("reg-phone").value.trim(),
-                    email: document.getElementById("reg-email").value.trim(),
-                    password: pass1
-                })
-            });
-
-            const data = await response.json();
-
-            if (data.ok) {
-                const finalName = data.user?.first_name || userName;
-                localStorage.setItem("simsiz_user_name", finalName);
-                window.location.href = "index2.html";
-            } else {
-                alert("Xatolik: " + (data.error || "Tasdiqlanmadi"));
-            }
-        } catch (err) {
-            console.error("Backend xatoligi:", err);
-            alert("Server bilan bog‘lanib bo‘lmadi. Backend (node index.js) va ngrok ishlayotganini tekshiring!");
-        }
+        window.location.href = "index.html";
     });
 </script>
 

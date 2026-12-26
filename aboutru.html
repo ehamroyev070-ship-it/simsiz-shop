@@ -1,12 +1,152 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="CSS/about.css">
+    <title>О нас — SIMSIZ</title>
+    <link rel="stylesheet" href="steyle.css">
+    <link rel="stylesheet" href="about.css">
 </head>
 <body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <a href="indexru.html" class="logo">
+            <img src="Photo/logo/Gemini_Generated_Image_b6cc4f1ae96c7e35.jpeg" alt="SIMSIZ Logo">
+        </a>
+
+        <nav class="navbar">
+            <a href="indexru.html" data-i18n="nav_home">Главная</a>
+            <a href="indexru.html#catalog" data-i18n="nav_catalog">Каталог</a>
+            <a href="indexru.html#discount" data-i18n="nav_discount">Акции</a>
+            <a href="detailsru.html" data-i18n="nav_faq">Вопросы</a>
+            <a href="aboutru.html" class="active" data-i18n="nav_about">О нас</a>
+            <a href="contactru.html" data-i18n="nav_contact">Контакты</a>
+        </nav>
+
+        <div class="header-actions">
+            <button type="button" class="lang-btn" id="lang-btn" onclick="toggleLang()">UZ</button>
+            <button type="button" class="profile-btn" onclick="openProfileDrawer()">
+                <span>👤</span>
+                <span class="user-name" id="header-user-name" data-i18n="default_user">Пользователь</span>
+            </button>
+            <button type="button" class="cart-btn" onclick="showCart()">
+                🛒 <span id="cart-count">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ABOUT HERO -->
+    <section class="about-hero">
+        <div class="about-hero-inner">
+            <span class="about-eyebrow">SIMSIZ • SINCE 2012</span>
+            <h1>О нас</h1>
+            <p>
+                С 2012 года мы являемся центром мобильных устройств, предлагая клиентам
+                современные смартфоны, надежные аксессуары и качественный сервис.
+                Наша главная цель — качество, честная цена и удобная покупка.
+            </p>
+            <div class="about-hero-actions">
+                <a href="indexru.html#catalog" class="primary-btn">Смотреть каталог →</a>
+                <a href="contactru.html" class="secondary-btn">Контакты</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATISTIKA -->
+    <section class="about-stats-section">
+        <div class="about-stats-grid">
+            <div class="about-stat-card">
+                <h3>2012</h3>
+                <p>Год основания</p>
+            </div>
+            <div class="about-stat-card">
+                <h3>1000+</h3>
+                <p>Видов товаров</p>
+            </div>
+            <div class="about-stat-card">
+                <h3>100%</h3>
+                <p>Оригинал и надежность</p>
+            </div>
+            <div class="about-stat-card">
+                <h3>08:00 – 22:00</h3>
+                <p>Ежедневный график работы</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- BIZNING TARIX VA QADRIYATLAR -->
+    <section class="about-story">
+        <div class="story-card">
+            <span class="small-title">НАШ ПУТЬ</span>
+            <h2>SIMSIZ — надежный выбор!</h2>
+            <p>
+                Начав свою деятельность с небольшого магазина в городе Челак, сегодня мы выросли
+                в современный центр мобильных устройств, работающий как в розницу, так и оптом.
+                Для нас важно доверие каждого клиента — поэтому мы тщательно отбираем каждый товар
+                и предоставляем гарантию.
+            </p>
+            <p>
+                Сегодня вы можете посетить наш магазин лично или удобно оформить заказ онлайн
+                через наш сайт и Telegram-канал (@simsiz6009).
+            </p>
+        </div>
+
+        <div class="values-grid">
+            <div class="value-card">
+                <span class="value-icon">🛡️</span>
+                <h3>Официальная гарантия</h3>
+                <p>Все смартфоны и аксессуары проверены и продаются с надежной гарантией.</p>
+            </div>
+            <div class="value-card">
+                <span class="value-icon">⚡</span>
+                <h3>Быстрый сервис</h3>
+                <p>Оперативное оформление заказов и быстрая доставка.</p>
+            </div>
+            <div class="value-card">
+                <span class="value-icon">💎</span>
+                <h3>Качественный выбор</h3>
+                <p>Только популярные и проверенные бренды: Xiaomi, Samsung, Honor, Apple, Tecno, Infinix.</p>
+            </div>
+            <div class="value-card">
+                <span class="value-icon">🤝</span>
+                <h3>Постоянная помощь</h3>
+                <p>От выбора устройства до настройки — мы всегда готовы помочь нашим клиентам.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- BIZ BILAN BOG'LANISH -->
+    <section class="about-cta-banner">
+        <div>
+            <span class="about-eyebrow">ЕСТЬ ВОПРОСЫ?</span>
+            <h2>Вместе подберем нужное вам устройство</h2>
+            <p>Мы работаем ежедневно с 08:00 до 22:00.</p>
+        </div>
+        <a href="contactru.html" class="primary-btn">Связаться с нами →</a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <img src="Photo/logo/Gemini_Generated_Image_b6cc4f1ae96c7e35.jpeg" alt="SIMSIZ Logo">
+                <p data-i18n="footer_sub">Центр мобильных устройств • Since 2012</p>
+            </div>
+            <div class="footer-links">
+                <a href="indexru.html" data-i18n="nav_home">Главная</a>
+                <a href="indexru.html#catalog" data-i18n="nav_catalog">Каталог</a>
+                <a href="detailsru.html" data-i18n="nav_faq">Вопросы</a>
+                <a href="aboutru.html" data-i18n="nav_about">О нас</a>
+                <a href="contactru.html" data-i18n="nav_contact">Контакты</a>
+            </div>
+            <div class="footer-contacts">
+                <a href="https://t.me/simsiz6009" target="_blank">Telegram: @simsiz6009</a>
+            </div>
+        </div>
+        <p class="copyright" data-i18n="copyright">© 2026 SIMSIZ. Все права защищены.</p>
+    </footer>
+
     <script src="script.js"></script>
 </body>
 </html>

@@ -9,12 +9,12 @@
 .contact-page h1 {
     font-size: 34px;
     margin: 10px 0;
-    color: #0f172a;
+    color: #051F20;
     font-weight: 800;
 }
 
 .contact-page > p {
-    color: #64748b;
+    color: #163832;
     margin-bottom: 35px;
     font-size: 14px;
 }
@@ -29,26 +29,26 @@
 
 .c-card {
     background: #ffffff;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #8EB69B;
     border-radius: 16px;
     padding: 28px 20px;
-    color: #0f172a;
+    color: #051F20;
     text-decoration: none;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    box-shadow: 0 4px 12px rgba(5, 31, 32, 0.05);
 }
 
 .c-card:hover {
     transform: translateY(-4px);
-    border-color: #246bff;
-    box-shadow: 0 10px 22px rgba(36, 107, 255, 0.14);
+    border-color: #235347;
+    box-shadow: 0 10px 22px rgba(35, 83, 71, 0.16);
 }
 
-/* Dumaloq ko'k SVG ikonkalar */
+/* Dumaloq yashil SVG ikonkalar */
 .c-card .social-circle {
     width: 56px;
     height: 56px;
@@ -57,9 +57,9 @@
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    background: #edf3ff;
-    color: #246bff;
-    border: 1px solid #dbeafe;
+    background: #DAF1DE;
+    color: #235347;
+    border: 1px solid #8EB69B;
     transition: all 0.25s ease;
 }
 
@@ -69,21 +69,21 @@
 }
 
 .c-card:hover .social-circle {
-    background: #246bff;
-    color: #ffffff;
-    border-color: #246bff;
+    background: #235347;
+    color: #DAF1DE;
+    border-color: #235347;
 }
 
 .c-card h3 {
     font-size: 17px;
     font-weight: 700;
     margin-bottom: 6px;
-    color: #0f172a;
+    color: #051F20;
 }
 
 .c-card p {
     font-size: 14px;
-    color: #246bff;
+    color: #235347;
     font-weight: 600;
 }
 
