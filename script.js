@@ -174,6 +174,8 @@ function applyLanguage(lang) {
     updateCart();
     syncProfileData();
     syncPasswordToggleLabels();
+    fixStaticTextsByLang();
+    ensureFeatureCards();
 }
 
 function toggleLang() {
@@ -764,6 +766,100 @@ function fixLogoBackground() {
     });
 }
 
+// 11. Skrinshotdagi statistika va 4 ta karta yozuvlarini UZ va RU da to'g'ri chiqarish
+function fixStaticTextsByLang() {
+    const pairs = [
+        ["Mahsulotlar", "Товаров"],
+        ["Ishonch", "Надежность"],
+        ["Yordam", "Поддержка"],
+        ["Tez yetkazib berish", "Быстрая доставка"],
+        ["Buyurtmangiz tez yetkaziladi", "Ваш заказ доставят быстро"],
+        ["Rasmiy kafolat", "Официальная гарантия"],
+        ["Ishonchli xizmat", "Надежный сервис"],
+        ["Doimiy yordam", "Постоянная помощь"],
+        ["Mijozlar uchun qo‘llab-quvvatlash", "Поддержка клиентов"],
+        ["Mijozlar uchun qo'llab-quvvatlash", "Поддержка клиентов"],
+        ["Qulay to‘lov", "Удобная оплата"],
+        ["Qulay to'lov", "Удобная оплата"],
+        ["Qulay to‘lov imkoniyatlari", "Удобные способы оплаты"],
+        ["Qulay to'lov imkoniyatlari", "Удобные способы оплаты"]
+    ];
+
+    const map = {};
+    pairs.forEach(([uz, ru]) => {
+        if (currentLang === "ru") map[uz] = ru;
+        else map[ru] = uz;
+    });
+
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+        const text = node.nodeValue.trim();
+        if (text && map[text]) {
+            node.nodeValue = node.nodeValue.replace(text, map[text]);
+        }
+    }
+}
+
+// 12. 4 ta xizmat kartasi (Tez yetkazib berish va b.) agar yo'q bo'lsa avtomatik yaratadi va tarjima qiladi
+function ensureFeatureCards() {
+    const isRu = currentLang === "ru";
+
+    const cardsData = isRu ? [
+        { icon: "🚚", title: "Быстрая доставка", desc: "Ваш заказ доставят быстро" },
+        { icon: "🛡️", title: "Официальная гарантия", desc: "Надежный сервис" },
+        { icon: "🎧", title: "Постоянная помощь", desc: "Поддержка клиентов" },
+        { icon: "💳", title: "Удобная оплата", desc: "Удобные способы оплаты" }
+    ] : [
+        { icon: "🚚", title: "Tez yetkazib berish", desc: "Buyurtmangiz tez yetkaziladi" },
+        { icon: "🛡️", title: "Rasmiy kafolat", desc: "Ishonchli xizmat" },
+        { icon: "🎧", title: "Doimiy yordam", desc: "Mijozlar uchun qo‘llab-quvvatlash" },
+        { icon: "💳", title: "Qulay to‘lov", desc: "Qulay to‘lov imkoniyatlari" }
+    ];
+
+    let container = document.getElementById("simsiz-features-auto") ||
+                    document.querySelector(".services-grid, .features-grid, .services, .features");
+
+    if (!container) {
+        const hero = document.querySelector(".hero, section, main");
+        if (!hero) return;
+
+        container = document.createElement("div");
+        container.id = "simsiz-features-auto";
+        container.style.cssText = `
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            max-width: 1200px;
+            margin: 24px auto;
+            padding: 0 20px;
+            box-sizing: border-box;
+        `;
+        hero.insertAdjacentElement("afterend", container);
+    }
+
+    if (container.id === "simsiz-features-auto") {
+        container.innerHTML = cardsData.map(item => `
+            <div style="
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                background: #ffffff;
+                border: 1px solid #8EB69B;
+                border-radius: 14px;
+                padding: 16px;
+                box-shadow: 0 2px 8px rgba(5, 31, 32, 0.05);
+            ">
+                <div style="font-size: 26px; line-height: 1;">${item.icon}</div>
+                <div>
+                    <div style="font-weight: 700; font-size: 15px; color: #051F20;">${item.title}</div>
+                    <div style="font-size: 13px; color: #235347; margin-top: 2px;">${item.desc}</div>
+                </div>
+            </div>
+        `).join("");
+    }
+}
+
 // Sahifa ochilganda ishga tushirish
 document.addEventListener("DOMContentLoaded", () => {
     applyLanguage(currentLang);
@@ -772,6 +868,8 @@ document.addEventListener("DOMContentLoaded", () => {
     initLangButton();
     initAuthForms();
     fixLogoBackground();
+    fixStaticTextsByLang();
+    ensureFeatureCards();
 });
 
 applyLanguage(currentLang);
@@ -780,3 +878,5 @@ initActiveNavLinks();
 initLangButton();
 initAuthForms();
 fixLogoBackground();
+fixStaticTextsByLang();
+ensureFeatureCards();
