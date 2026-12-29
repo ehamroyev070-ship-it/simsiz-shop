@@ -104,6 +104,19 @@ function publicName(name) {
         .trim();
 }
 
+// Nomdagi narx kodi: "(k3|2|1)" yoki "(3|2|1)" -> birinchi son mingtalikda, ya'ni 3 000 so'm.
+// price = null: kod bor, lekin uni ishonchli o'qib bo'lmadi.
+const CODE_LIMIT = 20;
+function codePrice(name, bitoPrice) {
+    const code = (String(name || "").match(/\((?:[^()]|\([^()]*\))*(?:\)|$)/g) || []).find(group => group.includes("|"));
+    if (!code) return { hasCode: false, price: null };
+    const number = code.match(/^\(\s*[kк]?\s*(\d+(?:[.,]\d+)?)\s*\|/i)?.[1];
+    const price = number ? Math.round(parseFloat(number.replace(",", ".")) * 1000) : 0;
+    // BITO narxidan 20 baravardan katta bo'lsa, kod xato terilgan ("3|2" o'rniga "32")
+    const isTypo = bitoPrice > 0 && price > bitoPrice * CODE_LIMIT;
+    return { hasCode: true, price: price > 0 && !isTypo ? price : null };
+}
+
 async function main() {
     if (!API_KEY) throw new Error("BITO_API_KEY topilmadi. Kompyuterda .env fayliga, GitHub'da Actions secrets bo'limiga qo'ying.");
 
@@ -135,6 +148,8 @@ async function main() {
 
     let noPrice = 0;
     let inThousands = 0;
+    let fromCode = 0;
+    const badCodes = [];
     const items = [];
     for (const product of products) {
         const id = idOf(product);
@@ -145,6 +160,9 @@ async function main() {
         let amount = prices.get(id);
         // Ayrim narxlar mingtalikda yozilgan: 6 = 6 000 so'm
         if (amount < 1000) { amount *= 1000; inThousands++; }
+        const code = codePrice(product.name, amount);
+        if (code.price) { amount = code.price; fromCode++; }
+        else if (code.hasCode) badCodes.push(`${product.name} -> ${amount} (BITO narxi qoldi)`);
         if (!(amount > 0)) { noPrice++; continue; }
         // Fayl hammaga ochiq: faqat saytga kerakli maydonlar, aniq qoldiq soni yozilmaydi
         items.push({
@@ -167,6 +185,8 @@ async function main() {
     console.log(`Tayyor: ${items.length} ta tovar ${OUT_FILE} ga yozildi.`);
     console.log(`Narxi yo'qligi uchun o'tkazib yuborildi: ${noPrice}`);
     console.log(`Mingtalikda yozilgani uchun 1000 ga ko'paytirildi: ${inThousands}`);
+    console.log(`Narxi nomdagi koddan olindi: ${fromCode}, kodi noto'g'ri yozilgan: ${badCodes.length}`);
+    if (!isPublicLog) badCodes.forEach(line => console.log("  " + line));
     const withPath = products.filter(product => product.image);
     const withUrl = items.filter(item => item.image).length;
     console.log(`Rasmi bor: ${withUrl}`);

@@ -8,11 +8,6 @@ const PRODUCT_TEXTS = {
     ru: { loading: "Товары загружаются...", failed: "Не удалось загрузить товары. Попробуйте чуть позже.", soldOut: "Нет в наличии", more: "Показать ещё", other: "Другое" }
 };
 
-const PRODUCT_PLACEHOLDER = `
-    <svg class="product-art product-art-empty" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="6" y="2.5" width="12" height="19" rx="3"></rect><path d="M11 18.5h2"></path>
-    </svg>`;
-
 let allProducts = [];
 let productsState = "loading";
 let activeCategory = null;
@@ -41,7 +36,7 @@ function buyButton(product, className = "") {
 function productCard(product) {
     const image = product.image
         ? `<img class="product-photo" src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" loading="lazy">`
-        : PRODUCT_PLACEHOLDER;
+        : productArt(product);
     return `
         <article class="product-card">
             <div class="product-image">${image}</div>
@@ -184,9 +179,11 @@ document.getElementById("products-more")?.addEventListener("click", () => {
     visibleCount += PRODUCTS_PER_PAGE;
     renderProducts();
 });
-// Rasm ochilmasa, o'rniga belgi chiqadi
+// Rasm ochilmasa, o'rniga vaqtinchalik rasm chiqadi
 document.getElementById("products")?.addEventListener("error", e => {
-    if (e.target.matches?.(".product-photo")) e.target.outerHTML = PRODUCT_PLACEHOLDER;
+    if (!e.target.matches?.(".product-photo")) return;
+    const id = e.target.closest(".product-card").querySelector("[data-product-id]").dataset.productId;
+    e.target.outerHTML = productArt(allProducts.find(item => item.id === id));
 }, true);
 
 loadProducts();

@@ -969,12 +969,6 @@ main {
     object-fit: contain;
 }
 
-.product-art-empty {
-    color: var(--muted);
-    opacity: 0.45;
-    filter: none;
-}
-
 .product-info > button:disabled,
 .cat-item-btn:disabled {
     background: var(--line);
