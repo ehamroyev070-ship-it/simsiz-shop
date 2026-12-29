@@ -25,8 +25,8 @@ const translations = {
         panel_title: "Shaxsiy kabinet",
         edit_title: "Profilni tahrirlash",
         faq_title: "Ko‘p beriladigan savollar",
-        auth_cta: "🔑 Hisobga kirish yoki ro‘yxatdan o‘tish",
-        logout_cta: "🚪 Hisobdan chiqish",
+        auth_cta: "Hisobga kirish yoki ro‘yxatdan o‘tish",
+        logout_cta: "Hisobdan chiqish",
         login_url: "login.html",
         register_url: "register.html",
         hero_tag: "SIMSIZ MOBIL QURILMALAR MARKAZI",
@@ -54,7 +54,7 @@ const translations = {
         cat_phones: "Smartfonlar",
         cat_acc: "Aksessuarlar",
         cat_laptops: "Noutbuklar",
-        btn_add_cart: "🛒 Savatchaga qo‘shish",
+        btn_add_cart: "Savatchaga",
         empty_msg: "Mahsulot topilmadi.",
         disc_tag: "JUMA AKSIYASI",
         disc_title: "Juma kuni chexol va stekloga<br>50% chegirma!",
@@ -92,8 +92,8 @@ const translations = {
         panel_title: "Личный кабинет",
         edit_title: "Редактировать профиль",
         faq_title: "Частые вопросы (FAQ)",
-        auth_cta: "🔑 Войти или зарегистрироваться",
-        logout_cta: "🚪 Выйти из аккаунта",
+        auth_cta: "Войти или зарегистрироваться",
+        logout_cta: "Выйти из аккаунта",
         login_url: "loginru.html",
         register_url: "registarru.html",
         hero_tag: "ЦЕНТР МОБИЛЬНЫХ УСТРОЙСТВ SIMSIZ",
@@ -121,7 +121,7 @@ const translations = {
         cat_phones: "Смартфоны",
         cat_acc: "Аксессуары",
         cat_laptops: "Ноутбуки",
-        btn_add_cart: "🛒 В корзину",
+        btn_add_cart: "В корзину",
         empty_msg: "Товар не найден.",
         disc_tag: "ПЯТНИЧНАЯ АКЦИЯ",
         disc_title: "В пятницу скидка 50%<br>на чехлы и стёкла!",
@@ -237,30 +237,51 @@ function changeQuantity(index, delta) {
     }
 }
 
+const CART_EMPTY_SVG = `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="9" cy="20" r="1.4"></circle>
+        <circle cx="18" cy="20" r="1.4"></circle>
+        <path d="M2.5 3h2.6l2.4 11.6a1.8 1.8 0 0 0 1.8 1.4h8.6a1.8 1.8 0 0 0 1.8-1.4L21.5 7H6"></path>
+    </svg>
+`;
+
 function updateCart() {
     const count = cart.reduce((sum, item) => sum + item.quantity, 0);
     const countEl = document.getElementById("cart-count");
-    if (countEl) countEl.textContent = count;
+    if (countEl) {
+        countEl.textContent = count;
+        countEl.classList.toggle("is-empty", count === 0);
+    }
+    document.querySelectorAll("[data-cart-count]").forEach(el => {
+        el.textContent = count;
+        el.hidden = count === 0;
+    });
 
     const container = document.getElementById("cart-items");
     if (!container) return;
 
     const dict = translations[currentLang];
-    container.innerHTML = "";
 
-    cart.forEach((item, index) => {
-        container.innerHTML += `
-            <div class="cart-item" style="display:flex; justify-content:space-between; align-items:center; gap:10px; border-bottom:1px solid #DAF1DE;">
-                <div>
-                    <strong style="color:#051F20;">${item.name}</strong><br>
-                    <small style="color:#163832;">${item.price.toLocaleString("uz-UZ")} ${dict.currency} × ${item.quantity} ${dict.unit}</small>
+    if (cart.length === 0) {
+        container.innerHTML = `
+            <div class="cart-empty">
+                <span class="cart-empty-icon">${CART_EMPTY_SVG}</span>
+                <p>${dict.empty_cart}</p>
+            </div>
+        `;
+    } else {
+        container.innerHTML = cart.map((item, index) => `
+            <div class="cart-item">
+                <div class="cart-item-info">
+                    <strong class="cart-item-name">${item.name}</strong>
+                    <small class="cart-item-meta">${item.price.toLocaleString("uz-UZ")} ${dict.currency} × ${item.quantity} ${dict.unit}</small>
                 </div>
-                <div class="qty-controls" style="display:flex; align-items:center; gap:6px;">
-                    <button type="button" onclick="changeQuantity(${index}, -1)" style="width:28px; height:28px; border-radius:6px; border:1px solid #8EB69B; background:#DAF1DE; font-size:16px; font-weight:700; cursor:pointer; color:#051F20;">−</button>
-                    <span style="min-width:20px; text-align:center; font-weight:700; color:#051F20;">${item.quantity}</span>
-                    <button type="button" onclick="changeQuantity(${index}, 1)" style="width:28px; height:28px; border-radius:6px; border:none; background:#235347; color:#DAF1DE; font-size:16px; font-weight:700; cursor:pointer;">+</button>
-                    <button type="button" onclick="removeFromCart(${index})" title="${dict.remove_item}" aria-label="${dict.remove_item}" style="width:28px; height:28px; border-radius:6px; border:1px solid #fecaca; background:#fef2f2; color:#dc2626; display:inline-flex; align-items:center; justify-content:center; cursor:pointer;">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <div class="qty-controls">
+                    <button type="button" class="qty-btn" onclick="changeQuantity(${index}, -1)" aria-label="−">−</button>
+                    <span class="qty-value">${item.quantity}</span>
+                    <button type="button" class="qty-btn plus" onclick="changeQuantity(${index}, 1)" aria-label="+">+</button>
+                    <button type="button" class="remove-btn" onclick="removeFromCart(${index})" title="${dict.remove_item}" aria-label="${dict.remove_item}">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <polyline points="3 6 5 6 21 6"></polyline>
                             <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
                             <path d="M10 11v6"></path>
@@ -270,8 +291,8 @@ function updateCart() {
                     </button>
                 </div>
             </div>
-        `;
-    });
+        `).join("");
+    }
 
     const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
     const totalEl = document.getElementById("cart-total");
@@ -368,7 +389,7 @@ function renderCases(model) {
         <div class="cat-item-card">
             <div><h4>${model} — ${item.name}</h4><p>${item.desc}</p></div>
             <div class="cat-item-price">${item.price.toLocaleString("uz-UZ")} ${dict.currency}</div>
-            <button class="cat-item-btn" type="button" onclick="addToCart('${model} ${item.name}', ${item.price})">🛒 +</button>
+            <button class="cat-item-btn" type="button" onclick="addToCart('${model} ${item.name}', ${item.price})">${dict.btn_add_cart}</button>
         </div>
     `).join("");
 }
@@ -669,7 +690,7 @@ function dockToggleButtonInsideInput(btn, input) {
     btn.style.border = "none";
     btn.style.borderRadius = "8px";
     btn.style.background = "transparent";
-    btn.style.color = "#235347";
+    btn.style.color = "#1a8f3c";
     btn.style.display = "inline-flex";
     btn.style.alignItems = "center";
     btn.style.justifyContent = "center";
@@ -801,6 +822,13 @@ function fixStaticTextsByLang() {
     }
 }
 
+const FEATURE_ICONS = [
+    '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>',
+    '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>',
+    '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20a3 3 0 0 1-3 2h-2"/></svg>',
+    '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/><path d="M6.5 15h4"/></svg>'
+];
+
 // 12. 4 ta xizmat kartasi (Tez yetkazib berish va b.) agar yo'q bo'lsa avtomatik yaratadi va tarjima qiladi
 function ensureFeatureCards() {
     const isRu = currentLang === "ru";
@@ -839,21 +867,14 @@ function ensureFeatureCards() {
     }
 
     if (container.id === "simsiz-features-auto") {
-        container.innerHTML = cardsData.map(item => `
-            <div style="
-                display: flex;
-                align-items: center;
-                gap: 12px;
-                background: #ffffff;
-                border: 1px solid #8EB69B;
-                border-radius: 14px;
-                padding: 16px;
-                box-shadow: 0 2px 8px rgba(5, 31, 32, 0.05);
-            ">
-                <div style="font-size: 26px; line-height: 1;">${item.icon}</div>
+        container.className = "services-auto";
+        container.style.cssText = "";
+        container.innerHTML = cardsData.map((item, i) => `
+            <div class="service-card">
+                <span>${FEATURE_ICONS[i] || item.icon}</span>
                 <div>
-                    <div style="font-weight: 700; font-size: 15px; color: #051F20;">${item.title}</div>
-                    <div style="font-size: 13px; color: #235347; margin-top: 2px;">${item.desc}</div>
+                    <h3>${item.title}</h3>
+                    <p>${item.desc}</p>
                 </div>
             </div>
         `).join("");
