@@ -2,21 +2,47 @@
 <html lang="uz">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="description" content="SIMSIZ — Mobil qurilmalar markazi">
+    <meta name="theme-color" content="#ffffff">
     <title>SIMSIZ | Mobil Qurilmalar Markazi</title>
     <link rel="stylesheet" href="steyle.css">
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
-<body>
+<body class="has-tabbar">
 
     <!-- HEADER -->
     <header class="header">
-        <a href="index.html" class="logo">
-            <img src="Photo/logo/Photo/logo/Gemini_Generated_Image_b6cc4f1ae96c7e35.jpeg" alt="SIMSIZ">
-        </a>
+        <div class="header-top container">
+            <a href="index.html" class="logo">
+                <img src="Photo/logo/Photo/logo/Gemini_Generated_Image_b6cc4f1ae96c7e35.jpeg" alt="SIMSIZ">
+            </a>
 
-        <nav class="navbar">
+            <button class="catalog-btn" type="button" onclick="openCatalogDrawer(event)">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                <span data-i18n="nav_catalog">Katalog</span>
+            </button>
+
+            <div class="search-box">
+                <input type="search" id="search" placeholder="Mahsulot qidirish..." data-i18n-placeholder="search_placeholder" enterkeyhint="search">
+                <button type="button" onclick="searchProducts()" aria-label="Qidirish"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+            </div>
+
+            <div class="header-actions">
+                <a href="indexru.html" class="lang-btn">RU</a>
+                <button class="profile-btn" type="button" onclick="openProfileDrawer()">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+                    <span class="user-name" id="header-user-name">Foydalanuvchi</span>
+                </button>
+                <button class="cart-btn" type="button" onclick="showCart()" aria-label="Savatcha">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.6l2.4 11.6a1.8 1.8 0 0 0 1.8 1.4h8.6a1.8 1.8 0 0 0 1.8-1.4L21.5 7H6"/></svg>
+                    <span class="header-label" data-i18n="cart_title">Savatcha</span>
+                    <span id="cart-count" class="is-empty">0</span>
+                </button>
+            </div>
+        </div>
+
+        <nav class="navbar container">
             <a href="index.html" class="active" data-i18n="nav_home">Bosh sahifa</a>
             <a href="#" onclick="openCatalogDrawer(event)" data-i18n="nav_catalog">Katalog</a>
             <a href="#discount" data-i18n="nav_discount">Aksiyalar</a>
@@ -24,36 +50,20 @@
             <a href="about.html" data-i18n="nav_about">Biz haqimizda</a>
             <a href="contact.html" data-i18n="nav_contact">Bog‘lanish</a>
         </nav>
-
-        <div class="header-actions">
-            <a href="indexru.html" class="lang-btn">RU</a>
-            <button class="profile-btn" type="button" onclick="openProfileDrawer()">
-                <span>👤</span>
-                <span class="user-name" id="header-user-name">Foydalanuvchi</span>
-            </button>
-            <button class="cart-btn" onclick="showCart()" aria-label="Savatcha">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="9" cy="21" r="1"></circle>
-                    <circle cx="20" cy="21" r="1"></circle>
-                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-                </svg>
-                <span id="cart-count">0</span>
-            </button>
-        </div>
     </header>
 
     <!-- INTERAKTIV KATALOG -->
     <div class="catalog-drawer-overlay" id="catalog-drawer-overlay" onclick="closeCatalogDrawer(event)">
         <div class="catalog-drawer">
             <div class="cat-drawer-header">
-                <h3>📂 Katalog — Aksessuarlar va Chexollar</h3>
-                <button class="cat-close-btn" onclick="hideCatalogDrawer()" type="button">✕</button>
+                <h3>Katalog — Aksessuarlar va Chexollar</h3>
+                <button class="cat-close-btn" onclick="hideCatalogDrawer()" type="button" aria-label="✕">✕</button>
             </div>
             <div class="cat-drawer-body">
                 <div class="cat-accordion active" id="acc-holders">
                     <button class="cat-accordion-btn" type="button" onclick="toggleAccordion('acc-holders')">
-                        <span>🚗 Holderlar (Ushlagichlar)</span>
-                        <span class="arrow">▼</span>
+                        <span><span class="cat-ico"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/></svg></span>Holderlar (Ushlagichlar)</span>
+                        <span class="arrow"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
                     </button>
                     <div class="cat-accordion-content">
                         <div class="cat-items-grid">
@@ -63,7 +73,7 @@
                                     <p>Kuchli magnit • 360° aylanadi</p>
                                 </div>
                                 <div class="cat-item-price">45 000 so‘m</div>
-                                <button class="cat-item-btn" type="button" onclick="addToCart('Magnitli holder', 45000)">🛒 Savatchaga</button>
+                                <button class="cat-item-btn" type="button" onclick="addToCart('Magnitli holder', 45000)">Savatchaga</button>
                             </div>
                             <div class="cat-item-card">
                                 <div>
@@ -71,7 +81,7 @@
                                     <p>Avtoqisqich • Mustahkam tutadi</p>
                                 </div>
                                 <div class="cat-item-price">65 000 so‘m</div>
-                                <button class="cat-item-btn" type="button" onclick="addToCart('Qisqichli holder', 65000)">🛒 Savatchaga</button>
+                                <button class="cat-item-btn" type="button" onclick="addToCart('Qisqichli holder', 65000)">Savatchaga</button>
                             </div>
                             <div class="cat-item-card">
                                 <div>
@@ -79,7 +89,7 @@
                                     <p>Oyna va torpeda uchun</p>
                                 </div>
                                 <div class="cat-item-price">80 000 so‘m</div>
-                                <button class="cat-item-btn" type="button" onclick="addToCart('Vakuumli holder', 80000)">🛒 Savatchaga</button>
+                                <button class="cat-item-btn" type="button" onclick="addToCart('Vakuumli holder', 80000)">Savatchaga</button>
                             </div>
                         </div>
                     </div>
@@ -87,11 +97,11 @@
 
                 <div class="cat-accordion" id="acc-cases">
                     <button class="cat-accordion-btn" type="button" onclick="toggleAccordion('acc-cases')">
-                        <span>📱 Chexollar (Modellar bo‘yicha)</span>
-                        <span class="arrow">▼</span>
+                        <span><span class="cat-ico"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 5.5h3"/></svg></span>Chexollar (Modellar bo‘yicha)</span>
+                        <span class="arrow"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
                     </button>
                     <div class="cat-accordion-content">
-                        <p style="margin: 0 0 10px; font-size: 13px; color: #4a5246;">Telefon modelini tanlang:</p>
+                        <p class="cat-hint">Telefon modelini tanlang:</p>
                         <div class="model-chips">
                             <button class="model-chip active" type="button" onclick="selectPhoneModel('Samsung A17', this)">Samsung A17</button>
                             <button class="model-chip" type="button" onclick="selectPhoneModel('iPhone 16 Pro', this)">iPhone 16 Pro</button>
@@ -109,7 +119,7 @@
         <!-- HERO -->
         <section class="hero">
             <div class="hero-content">
-                <span class="hero-tag" style="color: #FFFE2E;" data-i18n="hero_tag">SIMSIZ MOBIL QURILMALAR MARKAZI</span>
+                <span class="hero-tag" data-i18n="hero_tag">SIMSIZ MOBIL QURILMALAR MARKAZI</span>
                 <h1 data-i18n-html="hero_title">Texnologiya <span>siz uchun!</span></h1>
                 <p data-i18n="hero_desc">Eng zamonaviy smartfonlar, noutbuklar va aksessuarlar. Sifat, ishonch va qulay xarid — barchasi bir joyda!</p>
                 <div class="hero-buttons">
@@ -122,38 +132,47 @@
                     <div><h3>24/7</h3><p data-i18n="stat_support">Yordam</p></div>
                 </div>
             </div>
-            <div class="hero-visual">
+            <div class="hero-visual" aria-hidden="true">
                 <div class="glow"></div>
-                <div class="phone">📱</div>
-                <div class="floating-card"><span>✦</span><span data-i18n="floating_text">Premium texnologiyalar</span></div>
+                <div class="device-back"></div>
+                <div class="device">
+                    <div class="device-screen">
+                        <span class="device-island"></span>
+                        <span class="ds-brand">SIMSIZ</span>
+                        <span class="ds-search"></span>
+                        <span class="ds-banner"></span>
+                        <span class="ds-grid"><span></span><span></span><span></span><span></span></span>
+                    </div>
+                </div>
+                <div class="floating-card"><span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg></span><span data-i18n="floating_text">Premium texnologiyalar</span></div>
             </div>
         </section>
 
         <!-- SERVICES -->
         <section class="services">
             <div class="service-card">
-                <span>🚚</span>
+                <span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span>
                 <div>
                     <h3 data-i18n="srv1_title">Tez yetkazib berish</h3>
                     <p data-i18n="srv1_desc">Buyurtmangiz tez yetkaziladi</p>
                 </div>
             </div>
             <div class="service-card">
-                <span>🛡️</span>
+                <span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
                 <div>
                     <h3 data-i18n="srv2_title">Rasmiy kafolat</h3>
                     <p data-i18n="srv2_desc">Ishonchli xizmat</p>
                 </div>
             </div>
             <div class="service-card">
-                <span>🎧</span>
+                <span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20a3 3 0 0 1-3 2h-2"/></svg></span>
                 <div>
                     <h3 data-i18n="srv3_title">Doimiy yordam</h3>
                     <p data-i18n="srv3_desc">Mijozlar uchun qo‘llab-quvvatlash</p>
                 </div>
             </div>
             <div class="service-card">
-                <span>💳</span>
+                <span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/><path d="M6.5 15h4"/></svg></span>
                 <div>
                     <h3 data-i18n="srv4_title">Qulay to‘lov</h3>
                     <p data-i18n="srv4_desc">Qulay to‘lov imkoniyatlari</p>
@@ -169,48 +188,44 @@
                     <h2 data-i18n="cat_title">Mashhur mahsulotlar</h2>
                     <p data-i18n="cat_desc">O‘zingizga kerakli qurilmani tanlang</p>
                 </div>
-                <div class="search-box">
-                    <input type="search" id="search" placeholder="Mahsulot qidirish..." data-i18n-placeholder="search_placeholder">
-                    <button onclick="searchProducts()">⌕</button>
-                </div>
             </div>
 
             <div class="category-list">
-                <button class="category active" onclick="filterProducts('all', this)" data-i18n="cat_all">Barchasi</button>
-                <button class="category" onclick="filterProducts('Telefon', this)" data-i18n="cat_phones">Smartfonlar</button>
-                <button class="category" onclick="filterProducts('Aksessuar', this)" data-i18n="cat_acc">Aksessuarlar</button>
-                <button class="category" onclick="filterProducts('Noutbuk', this)" data-i18n="cat_laptops">Noutbuklar</button>
+                <button class="category active" type="button" onclick="filterProducts('all', this)" data-i18n="cat_all">Barchasi</button>
+                <button class="category" type="button" onclick="filterProducts('Telefon', this)" data-i18n="cat_phones">Smartfonlar</button>
+                <button class="category" type="button" onclick="filterProducts('Aksessuar', this)" data-i18n="cat_acc">Aksessuarlar</button>
+                <button class="category" type="button" onclick="filterProducts('Noutbuk', this)" data-i18n="cat_laptops">Noutbuklar</button>
             </div>
 
             <div class="products" id="products">
                 <article class="product-card" data-category="Telefon">
-                    <div class="product-image"><span class="product-badge">TOP</span><div class="product-emoji">📱</div></div>
+                    <div class="product-image"><span class="product-badge">TOP</span><svg class="product-art" viewBox="0 0 120 200" aria-hidden="true"><defs><linearGradient id="ti1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ebe7df"/><stop offset=".55" stop-color="#c9c3b8"/><stop offset="1" stop-color="#a39d91"/></linearGradient><linearGradient id="ti1c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ddd8cf"/><stop offset="1" stop-color="#a8a296"/></linearGradient><radialGradient id="lens" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#5b6472"/><stop offset=".55" stop-color="#151a22"/><stop offset="1" stop-color="#05070a"/></radialGradient></defs><rect x="6" y="4" width="108" height="192" rx="22" fill="url(#ti1)"/><rect x="6.8" y="4.8" width="106.4" height="190.4" rx="21.3" fill="none" stroke="#fff" stroke-opacity=".45"/><rect x="14" y="12" width="50" height="50" rx="14" fill="url(#ti1c)" stroke="#8f897d" stroke-opacity=".35"/><circle cx="27" cy="25" r="9" fill="url(#lens)" stroke="#7b766b" stroke-width="1.5"/><circle cx="51" cy="37" r="9" fill="url(#lens)" stroke="#7b766b" stroke-width="1.5"/><circle cx="27" cy="49" r="9" fill="url(#lens)" stroke="#7b766b" stroke-width="1.5"/><circle cx="51" cy="20" r="3" fill="#efe9dc"/><circle cx="51" cy="54" r="2" fill="#2b2f36"/><path d="M60 98c0-6 4-9 8-9-1 3-3 5-6 6 2 0 5-1 6 1-3 0-5 1-6 3 0 3 3 5 5 5-1 3-3 5-5 5s-2-1-4-1-3 1-4 1c-3 0-6-6-6-10 0-5 3-7 6-7 2 0 3 1 4 1s1-1 2-1z" fill="#8c867b" opacity=".55" transform="translate(-4 4)"/></svg></div>
                     <div class="product-info">
                         <span class="product-category">Apple</span>
                         <h3>iPhone 16 Pro</h3>
                         <p class="product-description">256 GB • Titan</p>
                         <div class="product-bottom"><strong>16 000 000 so‘m</strong></div>
-                        <button onclick="addToCart('iPhone 16 Pro', 16000000)" data-i18n="btn_add_cart">🛒 Savatchaga qo‘shish</button>
+                        <button type="button" onclick="addToCart('iPhone 16 Pro', 16000000)" data-i18n="btn_add_cart">Savatchaga</button>
                     </div>
                 </article>
                 <article class="product-card" data-category="Telefon">
-                    <div class="product-image"><div class="product-emoji">📱</div></div>
+                    <div class="product-image"><svg class="product-art" viewBox="0 0 120 200" aria-hidden="true"><defs><linearGradient id="sg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a5260"/><stop offset=".5" stop-color="#2a303a"/><stop offset="1" stop-color="#161a21"/></linearGradient><radialGradient id="lens2" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#6b7584"/><stop offset=".5" stop-color="#11151b"/><stop offset="1" stop-color="#030405"/></radialGradient></defs><rect x="8" y="4" width="104" height="192" rx="12" fill="url(#sg1)"/><rect x="8.8" y="4.8" width="102.4" height="190.4" rx="11.3" fill="none" stroke="#fff" stroke-opacity=".18"/><g stroke="#8a93a1" stroke-width="1.8"><circle cx="30" cy="26" r="10" fill="url(#lens2)"/><circle cx="30" cy="52" r="10" fill="url(#lens2)"/><circle cx="30" cy="78" r="10" fill="url(#lens2)"/><circle cx="54" cy="34" r="6.5" fill="url(#lens2)"/><circle cx="54" cy="56" r="6.5" fill="url(#lens2)"/></g><circle cx="54" cy="76" r="3" fill="#e8e2c9"/><text x="60" y="176" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="2" fill="#9aa3b1">SAMSUNG</text></svg></div>
                     <div class="product-info">
                         <span class="product-category">Samsung</span>
                         <h3>Galaxy S25 Ultra</h3>
                         <p class="product-description">256 GB • Titan</p>
                         <div class="product-bottom"><strong>17 500 000 so‘m</strong></div>
-                        <button onclick="addToCart('Galaxy S25 Ultra', 17500000)" data-i18n="btn_add_cart">🛒 Savatchaga qo‘shish</button>
+                        <button type="button" onclick="addToCart('Galaxy S25 Ultra', 17500000)" data-i18n="btn_add_cart">Savatchaga</button>
                     </div>
                 </article>
                 <article class="product-card" data-category="Aksessuar">
-                    <div class="product-image"><div class="product-emoji">🎧</div></div>
+                    <div class="product-image"><svg class="product-art" viewBox="0 0 160 160" aria-hidden="true"><defs><linearGradient id="ap1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3e6ea"/></linearGradient><linearGradient id="ap2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f8fa"/><stop offset="1" stop-color="#d9dde3"/></linearGradient></defs><rect x="22" y="30" width="116" height="104" rx="38" fill="url(#ap1)" stroke="#cfd4db"/><path d="M22 66h116" stroke="#c9ced6" stroke-width="1.4"/><rect x="22" y="30" width="116" height="36" rx="0" fill="url(#ap2)" opacity=".55" clip-path="inset(0 round 38px 38px 0 0)"/><circle cx="80" cy="96" r="3" fill="#3fbf6a"/><rect x="70" y="128" width="20" height="3" rx="1.5" fill="#bfc5cd"/></svg></div>
                     <div class="product-info">
                         <span class="product-category">Apple</span>
                         <h3>AirPods Pro</h3>
                         <p class="product-description">Simsiz • Oq</p>
                         <div class="product-bottom"><strong>2 500 000 so‘m</strong></div>
-                        <button onclick="addToCart('AirPods Pro', 2500000)" data-i18n="btn_add_cart">🛒 Savatchaga qo‘shish</button>
+                        <button type="button" onclick="addToCart('AirPods Pro', 2500000)" data-i18n="btn_add_cart">Savatchaga</button>
                     </div>
                 </article>
             </div>
@@ -220,101 +235,49 @@
         <!-- DISCOUNT -->
         <section class="discount" id="discount">
             <div>
-                <span class="small-title" style="color: #FFFE2E;" data-i18n="disc_tag">MAXSUS TAKLIF</span>
-                <h2 data-i18n-html="disc_title">Texnologiya olamida<br>yangi imkoniyatlar!</h2>
+                <span class="small-title" data-i18n="disc_tag">JUMA AKSIYASI</span>
+                <h2 data-i18n-html="disc_title">Juma kuni chexol va stekloga<br>50% chegirma!</h2>
                 <p data-i18n="disc_desc">SIMSIZ bilan xarid qilish yanada qulay.</p>
                 <a href="#" onclick="openCatalogDrawer(event)" class="primary-btn" data-i18n="disc_btn">Xarid qilish →</a>
             </div>
-            <div class="gift">🎁</div>
+            <div class="gift" aria-hidden="true">−50%</div>
         </section>
 
-        <!-- ABOUT / HOMIY BRENDLAR / XARITALAR -->
+        <!-- ABOUT / BRENDLAR / XARITALAR -->
         <section class="about-section" id="about">
             <span class="since-badge">SINCE 2012</span>
             <h2 data-i18n="about_title">SIMSIZ — ishonchli tanlov!</h2>
-            <p data-i18n-html="about_desc">
-                2012-yildan beri mijozlarga zamonaviy mobil qurilmalar, sifatli aksessuarlar
-                va ishonchli xizmatni taqdim etib kelmoqdamiz.
-                Ish vaqtimiz: <strong>Har kuni 08:00 – 22:00</strong>.
-            </p>
+            <p data-i18n-html="about_desc">2012-yildan beri mijozlarga zamonaviy mobil qurilmalar, sifatli aksessuarlar va ishonchli xizmatni taqdim etib kelmoqdamiz. Ish vaqtimiz: <strong>Har kuni 08:00 – 22:00</strong>.</p>
 
-            <!-- BRENDLAR -->
             <div class="brands-grid">
-                <div class="brand-card">
-                    <img src="Photo/logo/Gemini_Generated_Image_9b73eb44c4c41bdf.jpeg" alt="Redmi" loading="lazy">
-                </div>
-                <div class="brand-card">
-                    <img src="Photo/logo/Gemini_Generated_Image_9b73eb44c4c41bdf-2.jpeg" alt="Honor" loading="lazy">
-                </div>
-                <div class="brand-card">
-                    <img src="Photo/logo/Gemini_Generated_Image_9b73eb44c4c41bdf-3.jpeg" alt="Samsung" loading="lazy">
-                </div>
-                <div class="brand-card">
-                    <img src="Photo/logo/Gemini_Generated_Image_9b73eb44c4c41bdf-4.jpeg" alt="Infinix" loading="lazy">
-                </div>
-                <div class="brand-card">
-                    <img src="Photo/logo/Gemini_Generated_Image_9b73eb44c4c41bdf-5.jpeg" alt="Tecno" loading="lazy">
-                </div>
-                <div class="brand-card">
-                    <img src="Photo/logo/Gemini_Generated_Image_9b73eb44c4c41bdf-6.jpeg" alt="Seven Saber" loading="lazy">
-                </div>
-                <div class="brand-card">
-                    <img src="Photo/logo/Gemini_Generated_Image_9b73eb44c4c41bdf-7.jpeg" alt="Remax" loading="lazy">
-                </div>
-                <div class="brand-card">
-                    <img src="Photo/logo/Gemini_Generated_Image_9b73eb44c4c41bdf-8.jpeg" alt="Saiya" loading="lazy">
-                </div>
-                <div class="brand-card">
-                    <img src="Photo/logo/Gemini_Generated_Image_570d1a7eb51a022d.jpeg" alt="Unme" loading="lazy">
-                </div>
-                <div class="brand-card">
-                    <img src="Photo/logo/Gemini_Generated_Image_9b73eb44c4c41bdf-9.jpeg" alt="Jmary" loading="lazy">
-                </div>
+                <div class="brand-card"><img src="Photo/logo/Gemini_Generated_Image_9b73eb44c4c41bdf.jpeg" alt="Redmi" loading="lazy"></div>
+                <div class="brand-card"><img src="Photo/logo/Gemini_Generated_Image_9b73eb44c4c41bdf-2.jpeg" alt="Honor" loading="lazy"></div>
+                <div class="brand-card"><img src="Photo/logo/Gemini_Generated_Image_9b73eb44c4c41bdf-3.jpeg" alt="Samsung" loading="lazy"></div>
+                <div class="brand-card"><img src="Photo/logo/Gemini_Generated_Image_9b73eb44c4c41bdf-4.jpeg" alt="Infinix" loading="lazy"></div>
+                <div class="brand-card"><img src="Photo/logo/Gemini_Generated_Image_9b73eb44c4c41bdf-5.jpeg" alt="Tecno" loading="lazy"></div>
+                <div class="brand-card"><img src="Photo/logo/Gemini_Generated_Image_9b73eb44c4c41bdf-6.jpeg" alt="Seven Saber" loading="lazy"></div>
+                <div class="brand-card"><img src="Photo/logo/Gemini_Generated_Image_9b73eb44c4c41bdf-7.jpeg" alt="Remax" loading="lazy"></div>
+                <div class="brand-card"><img src="Photo/logo/Gemini_Generated_Image_9b73eb44c4c41bdf-8.jpeg" alt="Saiya" loading="lazy"></div>
+                <div class="brand-card"><img src="Photo/logo/Gemini_Generated_Image_570d1a7eb51a022d.jpeg" alt="Unme" loading="lazy"></div>
+                <div class="brand-card"><img src="Photo/logo/Gemini_Generated_Image_9b73eb44c4c41bdf-9.jpeg" alt="Jmary" loading="lazy"></div>
             </div>
 
-            <!-- ALOQA TUGMALARI -->
             <div class="contact-strip">
-                <a href="tel:+998979106009" class="social-circle" title="+998 97 910 60 09" aria-label="Telefon">
-                    <svg viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/>
-                    </svg>
-                </a>
-
-                <a href="https://t.me/simsiz6009" target="_blank" rel="noopener noreferrer" class="social-circle" title="Telegram" aria-label="Telegram">
-                    <svg viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
-                    </svg>
-                </a>
-
-                <a href="https://www.instagram.com/simsiz_by_feruz?utm_source=ig_web_button_share_sheet&jplx=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="social-circle" title="Instagram" aria-label="Instagram">
-                    <svg viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
-                    </svg>
-                </a>
+                <a href="tel:+998979106009" class="social-circle" title="+998 97 910 60 09" aria-label="Telefon"><svg viewBox="0 0 24 24" fill="currentColor"> <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/> </svg></a>
+                <a href="https://t.me/simsiz6009" target="_blank" rel="noopener noreferrer" class="social-circle" title="Telegram" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor"> <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/> </svg></a>
+                <a href="https://www.instagram.com/simsiz_by_feruz?utm_source=ig_web_button_share_sheet&jplx=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="social-circle" title="Instagram" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"> <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/> </svg></a>
             </div>
 
-            <!-- XARITALAR -->
             <div class="maps-grid">
                 <div class="map-card">
-                    <h3>📍 SiMSiZ</h3>
+                    <h3><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg> SiMSiZ</h3>
                     <p data-i18n="work_hours">Har kuni: 08:00 – 22:00</p>
-                    <iframe
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3313.0004582988913!2d66.85905700851657!3d39.91548882974553!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3f4d6d0055698c45%3A0x4049726a47fe2323!2sSiMSiZ!5e0!3m2!1sru!2s!4v1797776011187!5m2!1sru!2s"
-                        loading="lazy"
-                        allowfullscreen=""
-                        referrerpolicy="strict-origin-when-cross-origin">
-                    </iframe>
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3313.0004582988913!2d66.85905700851657!3d39.91548882974553!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3f4d6d0055698c45%3A0x4049726a47fe2323!2sSiMSiZ!5e0!3m2!1sru!2s!4v1797776011187!5m2!1sru!2s" loading="lazy" allowfullscreen="" referrerpolicy="strict-origin-when-cross-origin" title="SiMSiZ"></iframe>
                 </div>
-
                 <div class="map-card">
-                    <h3>📍 KaTTa SiMSiZ</h3>
+                    <h3><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg> KaTTa SiMSiZ</h3>
                     <p data-i18n="work_hours">Har kuni: 08:00 – 22:00</p>
-                    <iframe
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d437.6356201883388!2d66.86107425147875!3d39.914121878933585!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3f4d6d4f86b22169%3A0x1400df791df748ce!2sKaTTa%20SiMSiZ!5e0!3m2!1sru!2s!4v1797776163437!5m2!1sru!2s"
-                        loading="lazy"
-                        allowfullscreen=""
-                        referrerpolicy="strict-origin-when-cross-origin">
-                    </iframe>
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d437.6356201883388!2d66.86107425147875!3d39.914121878933585!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3f4d6d4f86b22169%3A0x1400df791df748ce!2sKaTTa%20SiMSiZ!5e0!3m2!1sru!2s!4v1797776163437!5m2!1sru!2s" loading="lazy" allowfullscreen="" referrerpolicy="strict-origin-when-cross-origin" title="KaTTa SiMSiZ"></iframe>
                 </div>
             </div>
 
@@ -339,22 +302,31 @@
             <div class="footer-contacts">
                 <a href="tel:+998979106009">+998 97 910 60 09</a>
                 <a href="https://t.me/simsiz6009" target="_blank" rel="noopener noreferrer">Telegram</a>
+                <a href="https://www.instagram.com/simsiz_by_feruz" target="_blank" rel="noopener noreferrer">Instagram</a>
             </div>
         </div>
         <p class="copyright" data-i18n="copyright">© 2026 SIMSIZ. Barcha huquqlar himoyalangan.</p>
     </footer>
+
+    <!-- MOBIL PASTKI MENYU -->
+    <nav class="tabbar">
+        <a href="index.html" class="tab active"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg><span data-i18n="nav_home">Bosh sahifa</span></a>
+        <button type="button" class="tab" onclick="openCatalogDrawer(event)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span data-i18n="nav_catalog">Katalog</span></button>
+        <button type="button" class="tab" onclick="showCart()"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.6l2.4 11.6a1.8 1.8 0 0 0 1.8 1.4h8.6a1.8 1.8 0 0 0 1.8-1.4L21.5 7H6"/></svg><span class="tab-badge" data-cart-count hidden>0</span><span data-i18n="cart_title">Savatcha</span></button>
+        <button type="button" class="tab" onclick="openProfileDrawer()"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>Kabinet</span></button>
+    </nav>
 
     <!-- CART PANEL -->
     <div class="cart-overlay" id="cart-overlay" onclick="closeCart(event)">
         <div class="cart-panel">
             <div class="cart-heading">
                 <h2 data-i18n="cart_title">Savatcha</h2>
-                <button onclick="hideCart()">✕</button>
+                <button type="button" onclick="hideCart()" aria-label="✕">✕</button>
             </div>
             <div id="cart-items"></div>
             <div class="cart-total">
                 <h3><span data-i18n="cart_total_label">Jami:</span> <span id="cart-total">0 so‘m</span></h3>
-                <button class="checkout-btn" onclick="sendOrderToBot()" style="width: 100%; border: none;" data-i18n="btn_order">Buyurtma berish</button>
+                <button class="checkout-btn" type="button" onclick="sendOrderToBot()" data-i18n="btn_order">Buyurtma berish</button>
             </div>
         </div>
     </div>
@@ -364,7 +336,7 @@
         <div class="profile-panel">
             <div class="profile-heading">
                 <h2 id="profile-panel-title">Shaxsiy kabinet</h2>
-                <button type="button" onclick="hideProfileDrawer()">✕</button>
+                <button type="button" onclick="hideProfileDrawer()" aria-label="✕">✕</button>
             </div>
             <div class="profile-body">
                 <div class="profile-view active" id="view-main">
@@ -374,16 +346,16 @@
                         <p id="profile-phone-text">+998 -- --- -- --</p>
                     </div>
                     <button type="button" class="profile-menu-btn" onclick="switchProfileView('view-edit', 'Profilni tahrirlash')">
-                        <span>✏️ Ma’lumotlarni tahrirlash</span><span>→</span>
+                        <span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg> Ma’lumotlarni tahrirlash</span><span>→</span>
                     </button>
                     <button type="button" class="profile-menu-btn" onclick="switchProfileView('view-faq', 'Ko‘p beriladigan savollar')">
-                        <span>❓ Ko‘p beriladigan savollar</span><span>→</span>
+                        <span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg> Ko‘p beriladigan savollar</span><span>→</span>
                     </button>
                     <a href="https://t.me/simsiz6009" target="_blank" rel="noopener noreferrer" class="profile-menu-btn">
-                        <span>🎧 Operator bilan bog‘lanish</span><span>→</span>
+                        <span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20a3 3 0 0 1-3 2h-2"/></svg> Operator bilan bog‘lanish</span><span>→</span>
                     </a>
                     <button type="button" class="profile-menu-btn danger" onclick="logoutUser()">
-                        <span>🚪 Hisobdan chiqish</span>
+                        <span>Hisobdan chiqish</span>
                     </button>
                 </div>
 

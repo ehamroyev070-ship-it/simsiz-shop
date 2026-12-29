@@ -1,10 +1,19 @@
-/* ABOUT PAGE */
+/* =========================================================
+   BIZ HAQIMIZDA sahifasi
+   ========================================================= */
 
 .about-hero {
-    background: linear-gradient(125deg, #051F20 0%, #0B2B26 42%, #163832 72%, #235347 100%);
-    color: #DAF1DE;
-    padding: 72px 7%;
+    position: relative;
+    max-width: calc(var(--container) - 2 * var(--gutter));
+    margin: 24px auto 0;
+    padding: 72px 40px;
+    border-radius: var(--radius-xl);
     text-align: center;
+    color: #fff;
+    overflow: hidden;
+    background:
+        radial-gradient(700px 360px at 50% 0%, rgba(255, 210, 63, 0.16), transparent 60%),
+        linear-gradient(135deg, #0a2414 0%, #0f3d1f 55%, #157733 100%);
 }
 
 .about-hero-inner {
@@ -12,206 +21,229 @@
     margin: 0 auto;
 }
 
-.about-eyebrow {
-    display: inline-block;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 2px;
-    color: #8EB69B;
-    margin-bottom: 14px;
-    text-transform: uppercase;
+.about-hero .about-eyebrow {
+    color: var(--accent);
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .about-hero h1 {
-    font-size: clamp(32px, 5vw, 52px);
-    font-weight: 900;
-    color: #ffffff;
-    margin-bottom: 18px;
-    line-height: 1.1;
+    margin-top: 18px;
+    font-size: clamp(34px, 5vw, 56px);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
 }
 
 .about-hero p {
-    font-size: 15px;
-    line-height: 1.75;
-    color: #DAF1DE;
-    margin-bottom: 28px;
+    margin-top: 16px;
+    font-size: 17px;
+    color: rgba(255, 255, 255, 0.78);
 }
 
 .about-hero-actions {
     display: flex;
-    justify-content: center;
-    gap: 14px;
     flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 30px;
 }
 
-/* STATISTIKA */
+.about-hero .primary-btn {
+    background: #fff;
+    color: var(--ink);
+}
+
+.about-hero .primary-btn:hover {
+    background: #f1f3f5;
+}
+
+.about-hero .secondary-btn {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.22);
+}
+
 .about-stats-section {
-    padding: 0 7%;
-    margin-top: -34px;
+    max-width: var(--container);
+    margin: 20px auto 0;
+    padding: 0 var(--gutter);
 }
 
 .about-stats-grid {
-    max-width: 1040px;
-    margin: 0 auto;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
+    gap: 12px;
 }
 
 .about-stat-card {
-    background: #ffffff;
-    border: 1px solid #8EB69B;
-    border-radius: 16px;
-    padding: 24px 18px;
-    text-align: center;
-    box-shadow: 0 10px 28px rgba(5, 31, 32, 0.1);
+    padding: 22px 20px;
+    border-radius: var(--radius-lg);
+    background: var(--bg);
 }
 
 .about-stat-card h3 {
-    font-size: 24px;
+    font-size: 26px;
     font-weight: 800;
-    color: #235347;
-    margin-bottom: 6px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
 }
 
 .about-stat-card p {
-    font-size: 12.5px;
-    color: #163832;
-    font-weight: 600;
+    margin-top: 4px;
+    font-size: 14px;
+    color: var(--muted);
 }
 
-/* BIZNING TARIX VA QADRIYATLAR */
 .about-story {
-    max-width: 1040px;
-    margin: 0 auto;
-    padding: 56px 7%;
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
+    max-width: var(--container);
+    margin: 56px auto 0;
+    padding: 0 var(--gutter);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
 }
 
 .story-card {
-    background: #ffffff;
-    border: 1px solid #8EB69B;
-    border-radius: 18px;
-    padding: 36px 34px;
-    box-shadow: 0 6px 22px rgba(5, 31, 32, 0.06);
+    padding: 8px 8px 0 0;
 }
 
 .story-card h2 {
-    font-size: 28px;
+    margin-top: 10px;
+    font-size: clamp(26px, 3.4vw, 36px);
     font-weight: 800;
-    color: #051F20;
-    margin: 10px 0 14px;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    line-height: 1.15;
 }
 
 .story-card p {
-    font-size: 14.5px;
-    line-height: 1.75;
-    color: #163832;
-    margin-bottom: 12px;
-}
-
-.story-card p:last-child {
-    margin-bottom: 0;
+    margin-top: 14px;
+    font-size: 16px;
+    color: var(--muted);
 }
 
 .values-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
 }
 
 .value-card {
-    background: #ffffff;
-    border: 1px solid #8EB69B;
-    border-radius: 16px;
-    padding: 24px 22px;
-    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-    box-shadow: 0 4px 14px rgba(5, 31, 32, 0.05);
+    padding: 22px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--line);
+    background: #fff;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .value-card:hover {
-    transform: translateY(-4px);
-    border-color: #235347;
-    box-shadow: 0 12px 24px rgba(35, 83, 71, 0.14);
+    border-color: #d5d9e0;
+    box-shadow: var(--shadow);
 }
 
 .value-icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 46px;
-    height: 46px;
+    width: 44px;
+    height: 44px;
     border-radius: 12px;
-    background: #DAF1DE;
-    font-size: 22px;
-    margin-bottom: 14px;
+    background: var(--brand-50);
+    color: var(--brand);
+}
+
+.value-icon .icon {
+    width: 22px;
+    height: 22px;
 }
 
 .value-card h3 {
-    font-size: 17px;
+    margin-top: 14px;
+    font-size: 16px;
     font-weight: 700;
-    color: #051F20;
-    margin-bottom: 8px;
+    color: var(--ink);
 }
 
 .value-card p {
-    font-size: 13.5px;
-    line-height: 1.6;
-    color: #163832;
+    margin-top: 6px;
+    font-size: 14px;
+    color: var(--muted);
 }
 
-/* PASTKI CTA BANNER */
 .about-cta-banner {
-    max-width: 1040px;
-    margin: 0 auto 60px;
-    padding: 36px 38px;
-    border-radius: 18px;
-    background: linear-gradient(115deg, #051F20, #0B2B26, #235347);
-    color: #DAF1DE;
+    max-width: calc(var(--container) - 2 * var(--gutter));
+    margin: 64px auto 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
-    flex-wrap: wrap;
+    gap: 24px;
+    padding: 40px 48px;
+    border-radius: var(--radius-xl);
+    color: #fff;
+    background:
+        radial-gradient(600px 300px at 90% 50%, rgba(255, 210, 63, 0.22), transparent 60%),
+        var(--ink);
+}
+
+.about-cta-banner .about-eyebrow {
+    color: var(--accent);
 }
 
 .about-cta-banner h2 {
-    font-size: 26px;
+    margin-top: 10px;
+    font-size: clamp(22px, 3vw, 32px);
     font-weight: 800;
-    color: #ffffff;
-    margin: 6px 0 8px;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
 }
 
 .about-cta-banner p {
-    font-size: 14px;
-    color: #DAF1DE;
+    margin-top: 8px;
+    color: rgba(255, 255, 255, 0.7);
 }
 
-/* RESPONSIVE */
-@media (max-width: 900px) {
+.about-cta-banner .primary-btn {
+    background: var(--accent);
+    color: var(--ink);
+    box-shadow: none;
+    flex-shrink: 0;
+}
+
+@media (max-width: 960px) {
     .about-stats-grid {
         grid-template-columns: repeat(2, 1fr);
     }
-}
-
-@media (max-width: 650px) {
-    .about-hero {
-        padding: 52px 5%;
-    }
-
-    .about-stats-section {
-        margin-top: -22px;
-        padding: 0 5%;
-    }
 
     .about-story {
-        padding: 40px 5%;
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 720px) {
+    .about-hero {
+        margin: 12px var(--gutter) 0;
+        padding: 44px 22px;
+        border-radius: 22px;
     }
 
-    .story-card {
-        padding: 24px 20px;
+    .about-hero h1 {
+        font-size: 36px;
+    }
+
+    .about-hero p {
+        font-size: 15px;
+    }
+
+    .about-stats-grid {
+        gap: 8px;
+    }
+
+    .about-stat-card h3 {
+        font-size: 20px;
     }
 
     .values-grid {
@@ -219,9 +251,10 @@
     }
 
     .about-cta-banner {
-        margin: 0 5% 44px;
-        padding: 26px 22px;
-        text-align: center;
-        justify-content: center;
+        flex-direction: column;
+        align-items: flex-start;
+        margin: 44px var(--gutter) 0;
+        padding: 28px 22px;
+        border-radius: 22px;
     }
 }
