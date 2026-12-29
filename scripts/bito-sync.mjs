@@ -9,6 +9,9 @@ if (existsSync(".env")) process.loadEnvFile(".env");
 const env = name => (process.env[name] || "").trim();
 const API_URL = env("BITO_API_URL") || "https://api.bito.uz/integration-api/integration/api/v2/";
 const API_KEY = env("BITO_API_KEY");
+// Bular maxfiy emas. .env yoki GitHub Secrets'da boshqa qiymat bo'lsa, o'sha ishlatiladi.
+const PRICE_ID = env("BITO_PRICE_ID") || "685fe1f4355939fcc91d8d90"; // Chakana (som)
+const IMAGE_BASE_URL = env("BITO_IMAGE_BASE_URL") || "https://api.bito.uz/upload-api/public";
 const OUT_FILE = "products.json";
 const PAGE_SIZE = 200;
 // BITO ayrim metodlarga sekundiga bitta so'rovga ruxsat beradi
@@ -65,9 +68,8 @@ async function getAllPages(path, filters) {
 }
 
 // Aniq ID berilgan bo'lsa o'shani, bo'lmasa asosiysini tanlaydi. Taxmin qilmaydi.
-function choose(list, envName, label) {
+function choose(list, envName, label, wanted = env(envName)) {
     if (!Array.isArray(list)) throw new Error(`BITO kutilmagan javob berdi (${label}).`);
-    const wanted = env(envName);
     if (wanted) {
         const found = list.find(item => idOf(item) === wanted);
         if (!found) throw new Error(`${envName} dagi ${label} BITO'da topilmadi.`);
@@ -86,16 +88,27 @@ function choose(list, envName, label) {
 function imageUrl(path) {
     if (!path || typeof path !== "string") return "";
     if (/^https:\/\//i.test(path)) return path;
-    const base = env("BITO_IMAGE_BASE_URL");
-    if (!/^https:\/\//i.test(base) || /^[a-z]+:/i.test(path)) return "";
-    return base.replace(/\/+$/, "") + "/" + path.replace(/^\/+/, "");
+    if (!/^https:\/\//i.test(IMAGE_BASE_URL) || /^[a-z]+:/i.test(path)) return "";
+    return IMAGE_BASE_URL.replace(/\/+$/, "") + "/" + path.replace(/^\/+/, "");
+}
+
+// BITO'dagi nomlarda ichki narxlar bor: "Tovar nomi (k3|2|1)". Saytga ular chiqmasin.
+// Raqamli qavslardan faqat xotira hajmi qoladi: (8/256), (24x256). Boshqa sonlar narx deb olinadi.
+const MEMORY = /^\(\s*(?:1|2|3|4|6|8|12|16|18|24)\s*[/x]\s*(?:32|64|128|256|512|1024)\s*\)$/i;
+function publicName(name) {
+    return String(name || "")
+        .replace(/\((?:[^()]|\([^()]*\))*(?:\)|$)/g, group =>
+            !/\d/.test(group) || MEMORY.test(group) ? group : " ")
+        .replace(/\S*\|\S*/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
 }
 
 async function main() {
     if (!API_KEY) throw new Error("BITO_API_KEY topilmadi. Kompyuterda .env fayliga, GitHub'da Actions secrets bo'limiga qo'ying.");
 
     const organization = choose(await request("GET", "organization/get-all"), "BITO_ORGANIZATION_ID", "tashkilot");
-    const price = choose(await request("GET", "price/get-all?type=sale&status=active"), "BITO_PRICE_ID", "sotuv narxlari ro'yxati");
+    const price = choose(await request("GET", "price/get-all?type=sale&status=active"), "BITO_PRICE_ID", "sotuv narxlari ro'yxati", PRICE_ID);
 
     // Sayt narxni so'mda ko'rsatadi: boshqa valyutani "so'm" deb chiqarib yubormaymiz
     const currencies = await request("GET", "currency/get-all");
@@ -105,9 +118,12 @@ async function main() {
     }
 
     const organization_id = idOf(organization);
-    const products = await getAllPages("product/get-paging", { organization_id, is_archived: false });
-    const priceRows = await getAllPages("price/items/get-paging", { organization_id, price_id: idOf(price) });
-    const stockRows = await getAllPages("product-warehouse/get-paging", { organization_id });
+    // Chegara har bir metodga alohida, shuning uchun uchalasi bir vaqtda olinadi
+    const [products, priceRows, stockRows] = await Promise.all([
+        getAllPages("product/get-paging", { organization_id, is_archived: false }),
+        getAllPages("price/items/get-paging", { organization_id, price_id: idOf(price) }),
+        getAllPages("product-warehouse/get-paging", { organization_id })
+    ]);
 
     const prices = new Map(priceRows.map(row => [idOf(row.product) || row.product_id, Number(row.amount)]));
     const warehouses = env("BITO_WAREHOUSE_IDS").split(",").map(id => id.trim()).filter(Boolean);
@@ -118,18 +134,22 @@ async function main() {
     }
 
     let noPrice = 0;
+    let inThousands = 0;
     const items = [];
     for (const product of products) {
         const id = idOf(product);
         const own = product.organizations?.find(org => org.organization_id === organization_id);
         if (own?.is_available_for_sale === false || own?.is_available === false) continue;
         if (product.is_material && !product.is_product) continue;
-        const amount = prices.get(id);
+        if (!publicName(product.name)) continue;
+        let amount = prices.get(id);
+        // Ayrim narxlar mingtalikda yozilgan: 6 = 6 000 so'm
+        if (amount < 1000) { amount *= 1000; inThousands++; }
         if (!(amount > 0)) { noPrice++; continue; }
         // Fayl hammaga ochiq: faqat saytga kerakli maydonlar, aniq qoldiq soni yozilmaydi
         items.push({
             id,
-            name: String(product.name || "").trim(),
+            name: publicName(product.name),
             category: String(product.category?.name || "").trim(),
             price: amount,
             image: imageUrl(product.image),
@@ -139,12 +159,14 @@ async function main() {
     // Bo'sh javob saytdagi butun ro'yxatni o'chirib yubormasin
     if (items.length === 0) throw new Error(`Saytga chiqadigan tovar topilmadi (BITO'da: ${products.length}, narxsiz: ${noPrice}).`);
 
-    items.sort((a, b) => b.inStock - a.inStock || a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
+    // Avval sotuvda bori, ular ichida rasmlisi
+    items.sort((a, b) => b.inStock - a.inStock || !!b.image - !!a.image || a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
     await writeFile(OUT_FILE + ".tmp", JSON.stringify({ products: items }, null, 1) + "\n");
     await rename(OUT_FILE + ".tmp", OUT_FILE);
 
     console.log(`Tayyor: ${items.length} ta tovar ${OUT_FILE} ga yozildi.`);
     console.log(`Narxi yo'qligi uchun o'tkazib yuborildi: ${noPrice}`);
+    console.log(`Mingtalikda yozilgani uchun 1000 ga ko'paytirildi: ${inThousands}`);
     const withPath = products.filter(product => product.image);
     const withUrl = items.filter(item => item.image).length;
     console.log(`Rasmi bor: ${withUrl}`);

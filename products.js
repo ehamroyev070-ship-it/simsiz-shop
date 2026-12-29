@@ -20,6 +20,12 @@ let visibleCount = PRODUCTS_PER_PAGE;
 
 const productTexts = () => PRODUCT_TEXTS[currentLang];
 const categoryName = product => product.category || productTexts().other;
+// Ko'p tovarli kategoriya oldinda, kategoriyasizlar oxirida
+function sortedCategories() {
+    const counts = new Map();
+    allProducts.forEach(({ category }) => counts.set(category, (counts.get(category) || 0) + 1));
+    return [...counts.keys()].sort((a, b) => !a - !b || counts.get(b) - counts.get(a));
+}
 const formatPrice = price => String(price).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " " + translations[currentLang].currency;
 
 function addProductToCart(id) {
@@ -69,7 +75,7 @@ function renderProducts() {
 function renderCategories() {
     const list = document.querySelector(".category-list");
     if (!list) return;
-    const categories = [null, ...new Set(allProducts.map(product => product.category))];
+    const categories = [null, ...sortedCategories()];
     list.replaceChildren(...categories.map(category => {
         const button = document.createElement("button");
         button.type = "button";
@@ -101,11 +107,9 @@ function renderCatalogDrawer() {
         body.innerHTML = `<p class="empty-message">${productTexts()[productsState]}</p>`;
         return;
     }
-    const groups = new Map();
+    const groups = new Map(sortedCategories().map(category => [category || productTexts().other, []]));
     allProducts.forEach(product => {
-        const name = categoryName(product);
-        if (!groups.has(name)) groups.set(name, []);
-        groups.get(name).push(product);
+        groups.get(categoryName(product)).push(product);
     });
     body.replaceChildren(...[...groups].map(([name, products], index) => {
         const section = document.createElement("div");
