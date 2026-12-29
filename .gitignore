@@ -1,0 +1,10 @@
+# Maxfiy kalitlar: hech qachon GitHub'ga chiqmasin
+.env
+.env.*
+!.env.example
+
+# Robot yaratadigan tovarlar ro'yxati (bito-data branchida turadi)
+/products.json
+
+.DS_Store
+node_modules/

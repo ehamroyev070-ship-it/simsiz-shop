@@ -1,0 +1,53 @@
+# BITO'dan tovarlarni olib, bito-data branchiga yozadi. main'ga tegmaydi.
+name: BITO tovarlari
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bito-sync
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Tovarlarni olish
+        run: node scripts/bito-sync.mjs
+        env:
+          BITO_API_KEY: ${{ secrets.BITO_API_KEY }}
+          BITO_ORGANIZATION_ID: ${{ secrets.BITO_ORGANIZATION_ID }}
+          BITO_PRICE_ID: ${{ secrets.BITO_PRICE_ID }}
+          BITO_WAREHOUSE_IDS: ${{ secrets.BITO_WAREHOUSE_IDS }}
+          BITO_IMAGE_BASE_URL: ${{ secrets.BITO_IMAGE_BASE_URL }}
+
+      - name: bito-data branchiga yozish
+        run: |
+          if git fetch --depth=1 origin bito-data 2>/dev/null &&
+             git show FETCH_HEAD:products.json | cmp -s - products.json; then
+            echo "O'zgarish yo'q."
+            exit 0
+          fi
+          # Har safar bitta commit: branch tarixi cheksiz o'smaydi
+          dir="$(mktemp -d)"
+          cp products.json "$dir/"
+          url="$(git remote get-url origin)"
+          auth="$(git config --get http.https://github.com/.extraheader)"
+          cd "$dir"
+          git init -q -b bito-data
+          git add products.json
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "BITO tovarlari yangilandi"
+          git -c http.https://github.com/.extraheader="$auth" push -q --force "$url" bito-data:bito-data

@@ -214,10 +214,14 @@ function toggleLang() {
 // 3. Savatcha
 let cart = [];
 
-function addToCart(name, price) {
-    const existing = cart.find(item => item.name === name);
+function escapeHtml(text) {
+    return String(text).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+}
+
+function addToCart(name, price, id = name) {
+    const existing = cart.find(item => item.id === id);
     if (existing) existing.quantity++;
-    else cart.push({ name, price, quantity: 1 });
+    else cart.push({ id, name, price, quantity: 1 });
     updateCart();
 }
 
@@ -273,7 +277,7 @@ function updateCart() {
         container.innerHTML = cart.map((item, index) => `
             <div class="cart-item">
                 <div class="cart-item-info">
-                    <strong class="cart-item-name">${item.name}</strong>
+                    <strong class="cart-item-name">${escapeHtml(item.name)}</strong>
                     <small class="cart-item-meta">${item.price.toLocaleString("uz-UZ")} ${dict.currency} × ${item.quantity} ${dict.unit}</small>
                 </div>
                 <div class="qty-controls">
@@ -311,88 +315,13 @@ function sendOrderToBot() {
         return;
     }
     const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
-    if (tg) tg.sendData(JSON.stringify({ items: cart, total }));
+    // Botga ketadigan ma'lumot shakli o'zgarmaydi: faqat name, price, quantity
+    const items = cart.map(({ name, price, quantity }) => ({ name, price, quantity }));
+    if (tg) tg.sendData(JSON.stringify({ items, total }));
     else alert(dict.total_prefix + total.toLocaleString("uz-UZ") + " " + dict.currency);
 }
 
-// 4. Qidiruv va kategoriya filtri
-function searchProducts() {
-    const input = document.getElementById("search");
-    if (!input) return;
-    const query = input.value.toLowerCase().trim();
-    let found = 0;
-    document.querySelectorAll(".product-card").forEach(card => {
-        const match = card.textContent.toLowerCase().includes(query);
-        card.style.display = match ? "" : "none";
-        if (match) found++;
-    });
-    const empty = document.getElementById("empty-message");
-    if (empty) empty.hidden = found !== 0;
-}
-
-function filterProducts(category, button) {
-    document.querySelectorAll(".category").forEach(item => item.classList.remove("active"));
-    button?.classList.add("active");
-    let found = 0;
-    document.querySelectorAll(".product-card").forEach(card => {
-        const match = category === "all" || card.dataset.category === category;
-        card.style.display = match ? "" : "none";
-        if (match) found++;
-    });
-    const empty = document.getElementById("empty-message");
-    if (empty) empty.hidden = found !== 0;
-}
-
-document.getElementById("search")?.addEventListener("keydown", e => {
-    if (e.key === "Enter") searchProducts();
-});
-
-// 5. Katalog drawer
-const casesData = {
-    "Samsung A17": [
-        { name: "Silicone Case", desc: "TPU", price: 35000 },
-        { name: "Clear Case", desc: "TPU", price: 25000 },
-        { name: "Armor Shockproof", desc: "Case", price: 55000 }
-    ],
-    "iPhone 16 Pro": [
-        { name: "MagSafe Silicone", desc: "MagSafe", price: 65000 },
-        { name: "Carbon Slim Case", desc: "Slim", price: 90000 }
-    ],
-    "Xiaomi 15": [
-        { name: "Matte Soft Touch", desc: "Matte", price: 30000 },
-        { name: "Leather Case", desc: "Leather", price: 50000 }
-    ],
-    "Honor X8d": [
-        { name: "Silicone Pastel", desc: "Case", price: 35000 },
-        { name: "Ring Stand Case", desc: "Stand", price: 45000 }
-    ]
-};
-
-function openCatalogDrawer(e) {
-    if (e) e.preventDefault();
-    document.getElementById("catalog-drawer-overlay")?.classList.add("open");
-    renderCases("Samsung A17");
-}
-function hideCatalogDrawer() { document.getElementById("catalog-drawer-overlay")?.classList.remove("open"); }
-function closeCatalogDrawer(e) { if (e.target.id === "catalog-drawer-overlay") hideCatalogDrawer(); }
-function toggleAccordion(id) { document.getElementById(id)?.classList.toggle("active"); }
-function selectPhoneModel(model, btn) {
-    document.querySelectorAll(".model-chip").forEach(c => c.classList.remove("active"));
-    btn?.classList.add("active");
-    renderCases(model);
-}
-function renderCases(model) {
-    const grid = document.getElementById("cases-grid");
-    if (!grid) return;
-    const dict = translations[currentLang];
-    grid.innerHTML = (casesData[model] || []).map(item => `
-        <div class="cat-item-card">
-            <div><h4>${model} — ${item.name}</h4><p>${item.desc}</p></div>
-            <div class="cat-item-price">${item.price.toLocaleString("uz-UZ")} ${dict.currency}</div>
-            <button class="cat-item-btn" type="button" onclick="addToCart('${model} ${item.name}', ${item.price})">${dict.btn_add_cart}</button>
-        </div>
-    `).join("");
-}
+// 4-5. Tovarlar, qidiruv, filtr va katalog paneli: products.js
 
 // 6. Profil paneli va Header Auth tugmalari
 function isUserLoggedIn() {
