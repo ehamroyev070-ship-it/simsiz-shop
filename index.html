@@ -56,62 +56,10 @@
     <div class="catalog-drawer-overlay" id="catalog-drawer-overlay" onclick="closeCatalogDrawer(event)">
         <div class="catalog-drawer">
             <div class="cat-drawer-header">
-                <h3>Katalog — Aksessuarlar va Chexollar</h3>
+                <h3>Katalog</h3>
                 <button class="cat-close-btn" onclick="hideCatalogDrawer()" type="button" aria-label="✕">✕</button>
             </div>
-            <div class="cat-drawer-body">
-                <div class="cat-accordion active" id="acc-holders">
-                    <button class="cat-accordion-btn" type="button" onclick="toggleAccordion('acc-holders')">
-                        <span><span class="cat-ico"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/></svg></span>Holderlar (Ushlagichlar)</span>
-                        <span class="arrow"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
-                    </button>
-                    <div class="cat-accordion-content">
-                        <div class="cat-items-grid">
-                            <div class="cat-item-card">
-                                <div>
-                                    <h4>Magnitli holder</h4>
-                                    <p>Kuchli magnit • 360° aylanadi</p>
-                                </div>
-                                <div class="cat-item-price">45 000 so‘m</div>
-                                <button class="cat-item-btn" type="button" onclick="addToCart('Magnitli holder', 45000)">Savatchaga</button>
-                            </div>
-                            <div class="cat-item-card">
-                                <div>
-                                    <h4>Qisqichli holder</h4>
-                                    <p>Avtoqisqich • Mustahkam tutadi</p>
-                                </div>
-                                <div class="cat-item-price">65 000 so‘m</div>
-                                <button class="cat-item-btn" type="button" onclick="addToCart('Qisqichli holder', 65000)">Savatchaga</button>
-                            </div>
-                            <div class="cat-item-card">
-                                <div>
-                                    <h4>Vakuumli holder</h4>
-                                    <p>Oyna va torpeda uchun</p>
-                                </div>
-                                <div class="cat-item-price">80 000 so‘m</div>
-                                <button class="cat-item-btn" type="button" onclick="addToCart('Vakuumli holder', 80000)">Savatchaga</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="cat-accordion" id="acc-cases">
-                    <button class="cat-accordion-btn" type="button" onclick="toggleAccordion('acc-cases')">
-                        <span><span class="cat-ico"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 5.5h3"/></svg></span>Chexollar (Modellar bo‘yicha)</span>
-                        <span class="arrow"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
-                    </button>
-                    <div class="cat-accordion-content">
-                        <p class="cat-hint">Telefon modelini tanlang:</p>
-                        <div class="model-chips">
-                            <button class="model-chip active" type="button" onclick="selectPhoneModel('Samsung A17', this)">Samsung A17</button>
-                            <button class="model-chip" type="button" onclick="selectPhoneModel('iPhone 16 Pro', this)">iPhone 16 Pro</button>
-                            <button class="model-chip" type="button" onclick="selectPhoneModel('Xiaomi 15', this)">Xiaomi 15</button>
-                            <button class="model-chip" type="button" onclick="selectPhoneModel('Honor X8d', this)">Honor X8d</button>
-                        </div>
-                        <div class="cat-items-grid" id="cases-grid"></div>
-                    </div>
-                </div>
-            </div>
+            <div class="cat-drawer-body" id="catalog-drawer-body"></div>
         </div>
     </div>
 
@@ -190,46 +138,11 @@
                 </div>
             </div>
 
-            <div class="category-list">
-                <button class="category active" type="button" onclick="filterProducts('all', this)" data-i18n="cat_all">Barchasi</button>
-                <button class="category" type="button" onclick="filterProducts('Telefon', this)" data-i18n="cat_phones">Smartfonlar</button>
-                <button class="category" type="button" onclick="filterProducts('Aksessuar', this)" data-i18n="cat_acc">Aksessuarlar</button>
-                <button class="category" type="button" onclick="filterProducts('Noutbuk', this)" data-i18n="cat_laptops">Noutbuklar</button>
-            </div>
+            <div class="category-list"></div>
 
-            <div class="products" id="products">
-                <article class="product-card" data-category="Telefon">
-                    <div class="product-image"><span class="product-badge">TOP</span><svg class="product-art" viewBox="0 0 120 200" aria-hidden="true"><defs><linearGradient id="ti1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ebe7df"/><stop offset=".55" stop-color="#c9c3b8"/><stop offset="1" stop-color="#a39d91"/></linearGradient><linearGradient id="ti1c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ddd8cf"/><stop offset="1" stop-color="#a8a296"/></linearGradient><radialGradient id="lens" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#5b6472"/><stop offset=".55" stop-color="#151a22"/><stop offset="1" stop-color="#05070a"/></radialGradient></defs><rect x="6" y="4" width="108" height="192" rx="22" fill="url(#ti1)"/><rect x="6.8" y="4.8" width="106.4" height="190.4" rx="21.3" fill="none" stroke="#fff" stroke-opacity=".45"/><rect x="14" y="12" width="50" height="50" rx="14" fill="url(#ti1c)" stroke="#8f897d" stroke-opacity=".35"/><circle cx="27" cy="25" r="9" fill="url(#lens)" stroke="#7b766b" stroke-width="1.5"/><circle cx="51" cy="37" r="9" fill="url(#lens)" stroke="#7b766b" stroke-width="1.5"/><circle cx="27" cy="49" r="9" fill="url(#lens)" stroke="#7b766b" stroke-width="1.5"/><circle cx="51" cy="20" r="3" fill="#efe9dc"/><circle cx="51" cy="54" r="2" fill="#2b2f36"/><path d="M60 98c0-6 4-9 8-9-1 3-3 5-6 6 2 0 5-1 6 1-3 0-5 1-6 3 0 3 3 5 5 5-1 3-3 5-5 5s-2-1-4-1-3 1-4 1c-3 0-6-6-6-10 0-5 3-7 6-7 2 0 3 1 4 1s1-1 2-1z" fill="#8c867b" opacity=".55" transform="translate(-4 4)"/></svg></div>
-                    <div class="product-info">
-                        <span class="product-category">Apple</span>
-                        <h3>iPhone 16 Pro</h3>
-                        <p class="product-description">256 GB • Titan</p>
-                        <div class="product-bottom"><strong>16 000 000 so‘m</strong></div>
-                        <button type="button" onclick="addToCart('iPhone 16 Pro', 16000000)" data-i18n="btn_add_cart">Savatchaga</button>
-                    </div>
-                </article>
-                <article class="product-card" data-category="Telefon">
-                    <div class="product-image"><svg class="product-art" viewBox="0 0 120 200" aria-hidden="true"><defs><linearGradient id="sg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a5260"/><stop offset=".5" stop-color="#2a303a"/><stop offset="1" stop-color="#161a21"/></linearGradient><radialGradient id="lens2" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#6b7584"/><stop offset=".5" stop-color="#11151b"/><stop offset="1" stop-color="#030405"/></radialGradient></defs><rect x="8" y="4" width="104" height="192" rx="12" fill="url(#sg1)"/><rect x="8.8" y="4.8" width="102.4" height="190.4" rx="11.3" fill="none" stroke="#fff" stroke-opacity=".18"/><g stroke="#8a93a1" stroke-width="1.8"><circle cx="30" cy="26" r="10" fill="url(#lens2)"/><circle cx="30" cy="52" r="10" fill="url(#lens2)"/><circle cx="30" cy="78" r="10" fill="url(#lens2)"/><circle cx="54" cy="34" r="6.5" fill="url(#lens2)"/><circle cx="54" cy="56" r="6.5" fill="url(#lens2)"/></g><circle cx="54" cy="76" r="3" fill="#e8e2c9"/><text x="60" y="176" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="2" fill="#9aa3b1">SAMSUNG</text></svg></div>
-                    <div class="product-info">
-                        <span class="product-category">Samsung</span>
-                        <h3>Galaxy S25 Ultra</h3>
-                        <p class="product-description">256 GB • Titan</p>
-                        <div class="product-bottom"><strong>17 500 000 so‘m</strong></div>
-                        <button type="button" onclick="addToCart('Galaxy S25 Ultra', 17500000)" data-i18n="btn_add_cart">Savatchaga</button>
-                    </div>
-                </article>
-                <article class="product-card" data-category="Aksessuar">
-                    <div class="product-image"><svg class="product-art" viewBox="0 0 160 160" aria-hidden="true"><defs><linearGradient id="ap1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3e6ea"/></linearGradient><linearGradient id="ap2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f8fa"/><stop offset="1" stop-color="#d9dde3"/></linearGradient></defs><rect x="22" y="30" width="116" height="104" rx="38" fill="url(#ap1)" stroke="#cfd4db"/><path d="M22 66h116" stroke="#c9ced6" stroke-width="1.4"/><rect x="22" y="30" width="116" height="36" rx="0" fill="url(#ap2)" opacity=".55" clip-path="inset(0 round 38px 38px 0 0)"/><circle cx="80" cy="96" r="3" fill="#3fbf6a"/><rect x="70" y="128" width="20" height="3" rx="1.5" fill="#bfc5cd"/></svg></div>
-                    <div class="product-info">
-                        <span class="product-category">Apple</span>
-                        <h3>AirPods Pro</h3>
-                        <p class="product-description">Simsiz • Oq</p>
-                        <div class="product-bottom"><strong>2 500 000 so‘m</strong></div>
-                        <button type="button" onclick="addToCart('AirPods Pro', 2500000)" data-i18n="btn_add_cart">Savatchaga</button>
-                    </div>
-                </article>
-            </div>
-            <p id="empty-message" class="empty-message" data-i18n="empty_msg" hidden>Mahsulot topilmadi.</p>
+            <div class="products" id="products"></div>
+            <button type="button" id="products-more" class="products-more" hidden></button>
+            <p id="empty-message" class="empty-message" hidden>Mahsulot topilmadi.</p>
         </section>
 
         <!-- DISCOUNT -->
@@ -392,88 +305,6 @@
     </div>
 
     <script src="script.js"></script>
-    <script>
-        const casesData = {
-            "Samsung A17": [
-                { name: "Silicone Case (Qora)", desc: "Yumshoq qoplama", price: 35000 },
-                { name: "Shaffof Clear Case", desc: "Sarg‘aymaydigan TPU", price: 25000 },
-                { name: "Armor Shockproof", desc: "Zarbaga chidamli", price: 55000 }
-            ],
-            "iPhone 16 Pro": [
-                { name: "MagSafe Silicone", desc: "Magnit halqali", price: 65000 },
-                { name: "Carbon Slim Case", desc: "Yupqa va mustahkam", price: 90000 }
-            ],
-            "Xiaomi 15": [
-                { name: "Matte Soft Touch", desc: "Qo‘lda sirpanmaydi", price: 30000 },
-                { name: "Leather Case", desc: "Charm dizayn", price: 50000 }
-            ],
-            "Honor X8d": [
-                { name: "Silicone Pastel", desc: "Ko‘k / Qora", price: 35000 },
-                { name: "Ring Stand Case", desc: "Halqali stend bilan", price: 45000 }
-            ]
-        };
-
-        function openCatalogDrawer(e) {
-            if (e) e.preventDefault();
-            document.getElementById("catalog-drawer-overlay").classList.add("open");
-            renderCases("Samsung A17");
-        }
-        function hideCatalogDrawer() { document.getElementById("catalog-drawer-overlay").classList.remove("open"); }
-        function closeCatalogDrawer(e) { if (e.target.id === "catalog-drawer-overlay") hideCatalogDrawer(); }
-        function toggleAccordion(id) { document.getElementById(id).classList.toggle("active"); }
-        function selectPhoneModel(model, btn) {
-            document.querySelectorAll(".model-chip").forEach(c => c.classList.remove("active"));
-            btn.classList.add("active");
-            renderCases(model);
-        }
-        function renderCases(model) {
-            const grid = document.getElementById("cases-grid");
-            grid.innerHTML = (casesData[model] || []).map(item => `
-                <div class="cat-item-card">
-                    <div><h4>${model} — ${item.name}</h4><p>${item.desc}</p></div>
-                    <div class="cat-item-price">${item.price.toLocaleString("uz-UZ")} so‘m</div>
-                    <button class="cat-item-btn" type="button" onclick="addToCart('${model} ${item.name}', ${item.price})">🛒 Savatchaga</button>
-                </div>
-            `).join("");
-        }
-
-        function openProfileDrawer() {
-            syncProfileData();
-            switchProfileView('view-main', 'Shaxsiy kabinet');
-            document.getElementById('profile-overlay').classList.add('open');
-        }
-        function hideProfileDrawer() { document.getElementById('profile-overlay').classList.remove('open'); }
-        function closeProfileOverlay(e) { if (e.target.id === 'profile-overlay') hideProfileDrawer(); }
-        function switchProfileView(viewId, title) {
-            document.querySelectorAll('.profile-view').forEach(v => v.classList.remove('active'));
-            document.getElementById(viewId).classList.add('active');
-            document.getElementById('profile-panel-title').textContent = title;
-        }
-        function syncProfileData() {
-            const name = localStorage.getItem('simsiz_user_name') || 'Foydalanuvchi';
-            const phone = localStorage.getItem('simsiz_user_phone') || '+998 -- --- -- --';
-            document.getElementById('header-user-name').textContent = name;
-            document.getElementById('profile-full-name').textContent = name;
-            document.getElementById('profile-phone-text').textContent = phone;
-            document.getElementById('profile-avatar-letter').textContent = name.charAt(0).toUpperCase();
-            document.getElementById('edit-name').value = name;
-            document.getElementById('edit-phone').value = localStorage.getItem('simsiz_user_phone') || '';
-        }
-        function saveProfileChanges() {
-            const newName = document.getElementById('edit-name').value.trim();
-            const newPhone = document.getElementById('edit-phone').value.trim();
-            if (newName) localStorage.setItem('simsiz_user_name', newName);
-            localStorage.setItem('simsiz_user_phone', newPhone);
-            syncProfileData();
-            switchProfileView('view-main', 'Shaxsiy kabinet');
-        }
-        function logoutUser() {
-            localStorage.removeItem('simsiz_user_name');
-            localStorage.removeItem('simsiz_user_phone');
-            localStorage.removeItem('simsiz_user_email');
-            window.location.href = 'login.html';
-        }
-        syncProfileData();
-    </script>
+    <script src="products.js"></script>
 </body>
 </html>

@@ -1,0 +1,160 @@
+// BITO ERP'dan tovarlarni olib, products.json yaratadi.
+// Ishga tushirish: node scripts/bito-sync.mjs
+// Faqat o'qiydi: BITO'dagi hech narsani o'zgartirmaydi.
+import { writeFile, rename } from "node:fs/promises";
+import { existsSync } from "node:fs";
+
+if (existsSync(".env")) process.loadEnvFile(".env");
+
+const env = name => (process.env[name] || "").trim();
+const API_URL = env("BITO_API_URL") || "https://api.bito.uz/integration-api/integration/api/v2/";
+const API_KEY = env("BITO_API_KEY");
+const OUT_FILE = "products.json";
+const PAGE_SIZE = 200;
+// BITO ayrim metodlarga sekundiga bitta so'rovga ruxsat beradi
+const PAUSE_MS = 1100;
+const MAX_TRIES = 4;
+const RETRY_CODES = new Set([10021, 10030, 10032]);
+// GitHub loglari ochiq repoda hammaga ko'rinadi, u yerda ichki ma'lumot chiqarmaymiz
+const isPublicLog = env("GITHUB_ACTIONS") === "true";
+
+const HINTS = {
+    10003: "Integratsiyaga ruxsat yetishmayapti. Kerakli ruxsatlar: product, price, product_stock, currency.",
+    10004: "Kalit yuborilmadi yoki yaroqsiz. BITO_API_KEY ni tekshiring.",
+    10024: "BITO bu IP manzilni bloklagan. Integratsiyadagi IP whitelist maydonini bo'sh qoldiring.",
+    11000: "Kalit noto'g'ri. BITO_API_KEY ni to'liq (ikki nuqtadan oldingi qismi bilan) ko'chiring.",
+    115004: "Integratsiya o'rnatilmagan. BITO panelida uni ochib, «O'rnatish» tugmasini bosing.",
+    115006: "Kalit noto'g'ri. BITO_API_KEY ni to'liq (ikki nuqtadan oldingi qismi bilan) ko'chiring."
+};
+
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+const idOf = item => item?._id || item?.id || "";
+
+async function request(method, path, body) {
+    let lastError;
+    for (let attempt = 1; attempt <= MAX_TRIES; attempt++) {
+        await sleep(attempt === 1 ? PAUSE_MS : PAUSE_MS * 2 ** attempt);
+        let res, json;
+        try {
+            res = await fetch(new URL(path, API_URL), {
+                method,
+                headers: { "api-key": API_KEY, "Content-Type": "application/json", "Accept-Language": "uz" },
+                body: body ? JSON.stringify(body) : undefined,
+                signal: AbortSignal.timeout(30000)
+            });
+            json = await res.json();
+        } catch (e) {
+            lastError = new Error(`BITO bilan aloqa bo'lmadi (${path}): ${e.name}`);
+            continue;
+        }
+        if (res.ok && json.code === 0) return json.data;
+        lastError = new Error(`BITO xatosi (${path}): kod ${json.code}. ${HINTS[json.code] || json.message || ""}`);
+        if (!RETRY_CODES.has(json.code) && res.status < 500) break;
+    }
+    throw lastError;
+}
+
+async function getAllPages(path, filters) {
+    const rows = new Map();
+    for (let page = 1; ; page++) {
+        const data = await request("POST", path, { page, limit: PAGE_SIZE, ...filters });
+        if (!Array.isArray(data?.data)) throw new Error(`BITO kutilmagan javob berdi (${path}).`);
+        data.data.forEach(row => rows.set(idOf(row), row));
+        if (data.data.length === 0 || page * PAGE_SIZE >= data.total) return [...rows.values()];
+    }
+}
+
+// Aniq ID berilgan bo'lsa o'shani, bo'lmasa asosiysini tanlaydi. Taxmin qilmaydi.
+function choose(list, envName, label) {
+    if (!Array.isArray(list)) throw new Error(`BITO kutilmagan javob berdi (${label}).`);
+    const wanted = env(envName);
+    if (wanted) {
+        const found = list.find(item => idOf(item) === wanted);
+        if (!found) throw new Error(`${envName} dagi ${label} BITO'da topilmadi.`);
+        return found;
+    }
+    if (list.length === 1) return list[0];
+    const defaults = list.filter(item => item.is_default);
+    if (defaults.length === 1) return defaults[0];
+    if (list.length === 0) throw new Error(`BITO'da ${label} topilmadi.`);
+    const options = isPublicLog
+        ? "Ro'yxatni ko'rish uchun skriptni kompyuteringizda ishga tushiring."
+        : list.map(item => `\n  ${idOf(item)}  ${item.name}`).join("");
+    throw new Error(`Bir nechta ${label} bor. Keraklisining ID'sini ${envName} ga yozing: ${options}`);
+}
+
+function imageUrl(path) {
+    if (!path || typeof path !== "string") return "";
+    if (/^https:\/\//i.test(path)) return path;
+    const base = env("BITO_IMAGE_BASE_URL");
+    if (!/^https:\/\//i.test(base) || /^[a-z]+:/i.test(path)) return "";
+    return base.replace(/\/+$/, "") + "/" + path.replace(/^\/+/, "");
+}
+
+async function main() {
+    if (!API_KEY) throw new Error("BITO_API_KEY topilmadi. Kompyuterda .env fayliga, GitHub'da Actions secrets bo'limiga qo'ying.");
+
+    const organization = choose(await request("GET", "organization/get-all"), "BITO_ORGANIZATION_ID", "tashkilot");
+    const price = choose(await request("GET", "price/get-all?type=sale&status=active"), "BITO_PRICE_ID", "sotuv narxlari ro'yxati");
+
+    // Sayt narxni so'mda ko'rsatadi: boshqa valyutani "so'm" deb chiqarib yubormaymiz
+    const currencies = await request("GET", "currency/get-all");
+    const currency = Array.isArray(currencies) ? currencies.find(item => idOf(item) === price.currency_id) : null;
+    if (String(currency?.code || "").toUpperCase() !== "UZS") {
+        throw new Error(`Narxlar ro'yxatining valyutasi UZS emas yoki aniqlanmadi (${currency?.code || "noma'lum"}). BITO_PRICE_ID orqali so'mdagi ro'yxatni tanlang.`);
+    }
+
+    const organization_id = idOf(organization);
+    const products = await getAllPages("product/get-paging", { organization_id, is_archived: false });
+    const priceRows = await getAllPages("price/items/get-paging", { organization_id, price_id: idOf(price) });
+    const stockRows = await getAllPages("product-warehouse/get-paging", { organization_id });
+
+    const prices = new Map(priceRows.map(row => [idOf(row.product) || row.product_id, Number(row.amount)]));
+    const warehouses = env("BITO_WAREHOUSE_IDS").split(",").map(id => id.trim()).filter(Boolean);
+    const stock = new Map();
+    for (const row of stockRows) {
+        if (warehouses.length && !warehouses.includes(row.warehouse_id)) continue;
+        stock.set(row.product_id, (stock.get(row.product_id) || 0) + Number(row.amount || 0));
+    }
+
+    let noPrice = 0;
+    const items = [];
+    for (const product of products) {
+        const id = idOf(product);
+        const own = product.organizations?.find(org => org.organization_id === organization_id);
+        if (own?.is_available_for_sale === false || own?.is_available === false) continue;
+        if (product.is_material && !product.is_product) continue;
+        const amount = prices.get(id);
+        if (!(amount > 0)) { noPrice++; continue; }
+        // Fayl hammaga ochiq: faqat saytga kerakli maydonlar, aniq qoldiq soni yozilmaydi
+        items.push({
+            id,
+            name: String(product.name || "").trim(),
+            category: String(product.category?.name || "").trim(),
+            price: amount,
+            image: imageUrl(product.image),
+            inStock: (stock.get(id) || 0) > 0
+        });
+    }
+    // Bo'sh javob saytdagi butun ro'yxatni o'chirib yubormasin
+    if (items.length === 0) throw new Error(`Saytga chiqadigan tovar topilmadi (BITO'da: ${products.length}, narxsiz: ${noPrice}).`);
+
+    items.sort((a, b) => b.inStock - a.inStock || a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
+    await writeFile(OUT_FILE + ".tmp", JSON.stringify({ products: items }, null, 1) + "\n");
+    await rename(OUT_FILE + ".tmp", OUT_FILE);
+
+    console.log(`Tayyor: ${items.length} ta tovar ${OUT_FILE} ga yozildi.`);
+    console.log(`Narxi yo'qligi uchun o'tkazib yuborildi: ${noPrice}`);
+    const withPath = products.filter(product => product.image);
+    const withUrl = items.filter(item => item.image).length;
+    console.log(`Rasmi bor: ${withUrl}`);
+    if (withPath.length && !withUrl) {
+        console.log("Diqqat: BITO rasmning to'liq manzilini bermadi, BITO_IMAGE_BASE_URL kerak.");
+        if (!isPublicLog) console.log(`Rasm yo'li namunasi: ${withPath[0].image}`);
+    }
+}
+
+main().catch(error => {
+    console.error("XATO: " + error.message);
+    process.exitCode = 1;
+});
