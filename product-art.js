@@ -3,6 +3,8 @@
 
 // Tartib muhim: birinchi mos kelgani olinadi
 const ART_TYPES = [
+    ["strap", /remesh|ремеш|^(watch )?(strap|band)\b/],
+    ["watchcable", /^cable.*\b(i?watch)\b/],
     ["cable", /^(usb )?([cс]able|kabel)|^aux.*(cable|perexod)/],
     ["case", /^(case|chexol|air case)/],
     ["glass", /^glass|steklo/],
@@ -11,8 +13,8 @@ const ART_TYPES = [
     ["flash", /^fd\b/],
     ["hub", /^(hub|otg)/],
     ["headphone", /^bt ?head/],
-    ["earbuds", /^(air ?pods|airclips|earbuds|ultrapods|air\b)/],
-    ["earphone", /^(bt )?(earphone|earpods)/],
+    ["earbuds", /\bbuds\b|^(air ?pods|airclips|earbuds|ultrapods|air\b)/],
+    ["earphone", /^bluetooth|^(bt )?(earphone|earpods)/],
     ["powerbank", /^(pb|pbank|power ?bank)\b/],
     ["charger", /^(charg|carge|cahrge|pilot)/],
     ["watch", /^(watch|smart ?watch|bro?celet)/],
@@ -28,6 +30,7 @@ const ART_TYPES = [
     ["battery", /^bat\b/],
     ["dongle", /^(bt|aux)\b|modulyator/],
     ["radio", /^ratsiya/],
+    ["phone", /^poco [cfmx]\d/],
     ["tablet", /planshet|\b(tab|x?pad|npad|matepad|haidiko|ccit|oteeto|nodizz)\s?\d*\b|\bpad\d/],
     ["keyphone", /^(novey|tel|max|texno max|ajib)\b|knopka|texnomax/],
     ["phone", /sensor|phone|zte|huawei|vivo|redmi|xiaomi|poco|honor|samsung|galaxy|tecno|spark|infinix|7tech/]
@@ -42,6 +45,8 @@ const ART_COLORS = [
 
 // c - tovar rangi, k - quyuq detal, g - do'kon yashili
 const ART_SHAPES = {
+    strap: c => `<path d="M62 54l4-42h28l4 42zM62 106l4 42h28l4-42z" fill="${c}"/><rect x="50" y="50" width="60" height="60" rx="16" fill="none" stroke="#a9b0ba" stroke-width="7"/><path d="M80 120v16" stroke="#fff" stroke-width="4" stroke-dasharray="1 7"/>`,
+    watchcable: c => `<path d="M80 92v14c0 22 34 12 34 38" fill="none" stroke="${c}" stroke-width="7"/><circle cx="80" cy="54" r="40" fill="${c}"/><circle cx="80" cy="54" r="27" fill="#eef0f3"/><path d="M84 38L70 58h10l-3 13 14-20H81z" fill="#1b8f3c" stroke="none"/>`,
     phone: c => `<rect x="38" y="16" width="62" height="128" rx="12" fill="${c}"/><rect x="45" y="23" width="26" height="34" rx="8" fill="#0002"/><circle cx="54" cy="33" r="5" fill="#1b2029"/><circle cx="54" cy="47" r="5" fill="#1b2029"/><rect x="66" y="22" width="60" height="124" rx="12" fill="#1b2029"/><rect x="70" y="26" width="52" height="116" rx="9" fill="#dfeee5"/><path d="M70 104c18-22 34 8 52-18v47a9 9 0 0 1-9 9H79a9 9 0 0 1-9-9z" fill="#1b8f3c" stroke="none"/><circle cx="96" cy="33" r="2.6" fill="#1b2029"/>`,
     keyphone: c => `<rect x="50" y="12" width="60" height="136" rx="13" fill="${c}"/><rect x="58" y="24" width="44" height="42" rx="4" fill="#dfeee5"/><rect x="70" y="73" width="20" height="13" rx="6" fill="#1b8f3c"/>${[0, 1, 2, 3].map(r => [0, 1, 2].map(i => `<rect x="${58 + i * 16}" y="${92 + r * 12}" width="12" height="8" rx="3" fill="#fff"/>`).join("")).join("")}`,
     tablet: c => `<rect x="26" y="18" width="108" height="124" rx="12" fill="${c}"/><rect x="33" y="25" width="94" height="110" rx="6" fill="#dfeee5"/><path d="M33 100c30-30 60 12 94-26v55a6 6 0 0 1-6 6H39a6 6 0 0 1-6-6z" fill="#1b8f3c" stroke="none"/>`,
@@ -78,7 +83,7 @@ function productArtType(product) {
     return ART_TYPES.find(([, pattern]) => pattern.test(text))?.[0] || "box";
 }
 
-function productArt(product) {
+function productArt(product, type = productArtType(product)) {
     // Oxirgi rang so'zi olinadi: "midnight black" -> black
     const name = product.name.toLowerCase();
     let color = "#4a5463", last = -1;
@@ -86,5 +91,5 @@ function productArt(product) {
         const at = name.search(pattern);
         if (at > last) { last = at; color = value; }
     }
-    return `<svg class="product-art" viewBox="0 0 160 160" aria-hidden="true" stroke="#10182833" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ART_SHAPES[productArtType(product)](color)}</svg>`;
+    return `<svg class="product-art" viewBox="0 0 160 160" aria-hidden="true" stroke="#10182833" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ART_SHAPES[type](color)}</svg>`;
 }

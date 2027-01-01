@@ -1,11 +1,20 @@
 // BITO ERP'dan kelgan tovarlarni saytda ko'rsatish.
 // Ro'yxatni GitHub'dagi robot tayyorlaydi (scripts/bito-sync.mjs), bu yerda kalit yo'q.
-const PRODUCTS_URL = "https://raw.githubusercontent.com/ehamroyev070-ship-it/simsiz-shop/bito-data/products.json";
+// Ikkinchi manzil zaxira: ayrim telefon tarmoqlarida birinchisi ochilmaydi.
+const PRODUCTS_URLS = [
+    "https://raw.githubusercontent.com/ehamroyev070-ship-it/simsiz-shop/bito-data/products.json",
+    "https://cdn.jsdelivr.net/gh/ehamroyev070-ship-it/simsiz-shop@bito-data/products.json"
+];
+const BACKUP_DELAY = 2500;
+const FETCH_TIMEOUT = 20000;
+const RETRY_DELAYS = [0, 2000, 5000];
+const CACHE_KEY = "simsiz_products";
+const CACHE_MAX_AGE = 24 * 60 * 60 * 1000;
 const PRODUCTS_PER_PAGE = 24;
 
 const PRODUCT_TEXTS = {
-    uz: { loading: "Tovarlar yuklanmoqda...", failed: "Tovarlarni yuklab bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.", soldOut: "Tugagan", more: "Yana ko‘rsatish", other: "Boshqa" },
-    ru: { loading: "Товары загружаются...", failed: "Не удалось загрузить товары. Попробуйте чуть позже.", soldOut: "Нет в наличии", more: "Показать ещё", other: "Другое" }
+    uz: { loading: "Tovarlar yuklanmoqda...", failed: "Tovarlarni yuklab bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.", soldOut: "Tugagan", more: "Yana ko‘rsatish", retry: "Qayta urinish" },
+    ru: { loading: "Товары загружаются...", failed: "Не удалось загрузить товары. Попробуйте чуть позже.", soldOut: "Нет в наличии", more: "Показать ещё", retry: "Повторить" }
 };
 
 let allProducts = [];
@@ -14,13 +23,7 @@ let activeCategory = null;
 let visibleCount = PRODUCTS_PER_PAGE;
 
 const productTexts = () => PRODUCT_TEXTS[currentLang];
-const categoryName = product => product.category || productTexts().other;
-// Ko'p tovarli kategoriya oldinda, kategoriyasizlar oxirida
-function sortedCategories() {
-    const counts = new Map();
-    allProducts.forEach(({ category }) => counts.set(category, (counts.get(category) || 0) + 1));
-    return [...counts.keys()].sort((a, b) => !a - !b || counts.get(b) - counts.get(a));
-}
+const categoryName = product => product.category || sectionName(productSection(product));
 const formatPrice = price => String(price).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " " + translations[currentLang].currency;
 
 function addProductToCart(id) {
@@ -28,9 +31,9 @@ function addProductToCart(id) {
     if (product?.inStock) addToCart(product.name, product.price, product.id);
 }
 
-function buyButton(product, className = "") {
+function buyButton(product) {
     const label = product.inStock ? translations[currentLang].btn_add_cart : productTexts().soldOut;
-    return `<button type="button" class="${className}" data-product-id="${escapeHtml(product.id)}" ${product.inStock ? "" : "disabled"}>${label}</button>`;
+    return `<button type="button" data-product-id="${escapeHtml(product.id)}" ${product.inStock ? "" : "disabled"}>${label}</button>`;
 }
 
 function productCard(product) {
@@ -57,12 +60,13 @@ function renderProducts() {
 
     const query = (document.getElementById("search")?.value || "").toLowerCase().trim();
     const found = allProducts.filter(product =>
-        (activeCategory === null || product.category === activeCategory)
-        && `${product.name} ${product.category}`.toLowerCase().includes(query));
+        (activeCategory === null || productSection(product).id === activeCategory)
+        && `${product.name} ${product.category} ${productSection(product).uz} ${productSection(product).ru}`.toLowerCase().includes(query));
 
     grid.innerHTML = found.slice(0, visibleCount).map(productCard).join("");
-    more.hidden = found.length <= visibleCount;
-    more.textContent = productTexts().more;
+    const isFailed = productsState === "failed";
+    more.hidden = !isFailed && found.length <= visibleCount;
+    more.textContent = isFailed ? productTexts().retry : productTexts().more;
     message.hidden = found.length > 0;
     message.textContent = productsState === "ready" ? translations[currentLang].empty_msg : productTexts()[productsState];
 }
@@ -70,12 +74,12 @@ function renderProducts() {
 function renderCategories() {
     const list = document.querySelector(".category-list");
     if (!list) return;
-    const categories = [null, ...sortedCategories()];
-    list.replaceChildren(...categories.map(category => {
+    list.replaceChildren(...[null, ...catalogSections()].map(section => {
+        const category = section && section.id;
         const button = document.createElement("button");
         button.type = "button";
         button.className = "category" + (category === activeCategory ? " active" : "");
-        button.textContent = category === null ? translations[currentLang].cat_all : category || productTexts().other;
+        button.textContent = section ? sectionName(section) : translations[currentLang].cat_all;
         button.addEventListener("click", () => {
             activeCategory = category;
             visibleCount = PRODUCTS_PER_PAGE;
@@ -94,77 +98,79 @@ function searchProducts() {
     renderProducts();
 }
 
-// Katalog paneli: har bir kategoriya alohida ochiladigan bo'lim
-function renderCatalogDrawer() {
-    const body = document.getElementById("catalog-drawer-body");
-    if (!body) return;
-    if (productsState !== "ready") {
-        body.innerHTML = `<p class="empty-message">${productTexts()[productsState]}</p>`;
-        return;
-    }
-    const groups = new Map(sortedCategories().map(category => [category || productTexts().other, []]));
-    allProducts.forEach(product => {
-        groups.get(categoryName(product)).push(product);
-    });
-    body.replaceChildren(...[...groups].map(([name, products], index) => {
-        const section = document.createElement("div");
-        section.className = "cat-accordion";
-        section.innerHTML = `
-            <button class="cat-accordion-btn" type="button">
-                <span>${escapeHtml(name)} (${products.length})</span>
-                <span class="arrow"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
-            </button>
-            <div class="cat-accordion-content"><div class="cat-items-grid"></div></div>`;
-        const toggle = () => {
-            const grid = section.querySelector(".cat-items-grid");
-            if (!grid.childElementCount) {
-                grid.innerHTML = products.map(product => `
-                    <div class="cat-item-card">
-                        <h4>${escapeHtml(product.name)}</h4>
-                        <div class="cat-item-price">${formatPrice(product.price)}</div>
-                        ${buyButton(product, "cat-item-btn")}
-                    </div>`).join("");
-            }
-            section.classList.toggle("active");
-        };
-        section.querySelector(".cat-accordion-btn").addEventListener("click", toggle);
-        if (index === 0) toggle();
-        return section;
-    }));
-}
-
-function openCatalogDrawer(e) {
-    if (e) e.preventDefault();
-    document.getElementById("catalog-drawer-overlay")?.classList.add("open");
-}
-function hideCatalogDrawer() { document.getElementById("catalog-drawer-overlay")?.classList.remove("open"); }
-function closeCatalogDrawer(e) { if (e.target.id === "catalog-drawer-overlay") hideCatalogDrawer(); }
-
 function renderAll() {
     renderCategories();
     renderProducts();
     renderCatalogDrawer();
 }
 
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+
 async function fetchProducts(url) {
-    const res = await fetch(url, { signal: AbortSignal.timeout(15000) });
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    const data = await res.json();
-    if (!Array.isArray(data.products)) throw new Error("products.json noto'g'ri");
-    return data.products;
+    // AbortSignal.timeout eski telefonlardagi Telegram brauzerida yo'q
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT);
+    try {
+        const res = await fetch(url, { signal: controller.signal, cache: "no-cache" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        if (!Array.isArray(data.products) || !data.products.length) throw new Error("products.json noto'g'ri");
+        return data.products;
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
+// Asosiy manzil xato bersa yoki kechiksa, zaxirasi ishga tushadi; birinchi kelgan javob olinadi
+function fetchFromAny([main, backup]) {
+    return new Promise((resolve, reject) => {
+        let failures = 0;
+        let backupStarted = false;
+        const onError = error => {
+            failures++;
+            if (failures === 2) reject(error);
+            else startBackup();
+        };
+        const startBackup = () => {
+            if (backupStarted) return;
+            backupStarted = true;
+            fetchProducts(backup).then(resolve, onError);
+        };
+        const timer = setTimeout(startBackup, BACKUP_DELAY);
+        fetchProducts(main).then(products => { clearTimeout(timer); resolve(products); }, onError);
+    });
+}
+
+function saveCache(products) {
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify({ time: Date.now(), products })); } catch { /* joy yo'q */ }
+}
+
+function readCache() {
+    try {
+        const cached = JSON.parse(localStorage.getItem(CACHE_KEY));
+        return Date.now() - cached.time < CACHE_MAX_AGE ? cached.products : null;
+    } catch { return null; }
 }
 
 async function loadProducts() {
+    productsState = "loading";
     renderAll();
     // Kompyuterda sinaganda skript yaratgan mahalliy fayl o'qiladi
     const isLocal = ["localhost", "127.0.0.1"].includes(location.hostname);
-    try {
-        allProducts = await fetchProducts(isLocal ? "products.json" : PRODUCTS_URL);
-        productsState = "ready";
-    } catch (error) {
-        console.error("Tovarlar yuklanmadi:", error);
-        productsState = "failed";
+    let products = null;
+    for (const delay of RETRY_DELAYS) {
+        await wait(delay);
+        try {
+            products = await (isLocal ? fetchProducts("products.json") : fetchFromAny(PRODUCTS_URLS));
+            saveCache(products);
+            break;
+        } catch (error) {
+            console.error("Tovarlar yuklanmadi:", error);
+        }
     }
+    products = products || readCache();
+    if (products) allProducts = products;
+    productsState = products ? "ready" : "failed";
     renderAll();
 }
 
@@ -176,11 +182,12 @@ document.getElementById("search")?.addEventListener("keydown", e => {
     if (e.key === "Enter") searchProducts();
 });
 document.getElementById("products-more")?.addEventListener("click", () => {
+    if (productsState === "failed") { loadProducts(); return; }
     visibleCount += PRODUCTS_PER_PAGE;
     renderProducts();
 });
 // Rasm ochilmasa, o'rniga vaqtinchalik rasm chiqadi
-document.getElementById("products")?.addEventListener("error", e => {
+document.addEventListener("error", e => {
     if (!e.target.matches?.(".product-photo")) return;
     const id = e.target.closest(".product-card").querySelector("[data-product-id]").dataset.productId;
     e.target.outerHTML = productArt(allProducts.find(item => item.id === id));
