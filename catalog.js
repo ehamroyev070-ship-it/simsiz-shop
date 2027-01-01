@@ -170,11 +170,11 @@ function catalogSections() {
 // --- Ko'rsatish ---
 let catalogPath = []; // ochilgan qadamlar: har biri { title, render }
 
-function catalogRow(title, count, icon, onClick) {
+function catalogRow(title, icon, onClick) {
     const button = document.createElement("button");
     button.type = "button";
     button.className = icon ? "catalog-tile" : "catalog-row";
-    button.innerHTML = `${icon}<span class="catalog-name">${escapeHtml(title)}</span><span class="catalog-count">${count}</span>`;
+    button.innerHTML = `${icon}<span class="catalog-name">${escapeHtml(title)}</span>${icon ? "" : "<span class=\"catalog-arrow\">›</span>"}`;
     button.addEventListener("click", onClick);
     return button;
 }
@@ -212,7 +212,7 @@ function renderCatalogGroups(box, products, groupBy) {
     box.insertAdjacentHTML("beforeend", `<p class="cat-hint">${ask}:</p>`);
     const list = document.createElement("div");
     list.className = "catalog-list";
-    list.append(...groups.map(group => catalogRow(group.label, group.products.length, "", () =>
+    list.append(...groups.map(group => catalogRow(group.label, "", () =>
         openCatalogStep(group.label, next => groupBy === "phone" && !group.last
             ? renderCatalogGroups(next, group.products, "phoneModel")
             : renderCatalogProducts(next, group.products, group.hint)))));
@@ -238,7 +238,7 @@ function renderCatalogDrawer() {
     } else {
         const grid = document.createElement("div");
         grid.className = "catalog-tiles";
-        grid.append(...catalogSections().map(section => catalogRow(sectionName(section), section.products.length,
+        grid.append(...catalogSections().map(section => catalogRow(sectionName(section),
             `<span class="catalog-icon">${productArt({ name: "" }, section.types?.[0] || "box")}</span>`,
             () => openCatalogStep(sectionName(section), next => section.groupBy
                 ? renderCatalogGroups(next, section.products, section.groupBy)

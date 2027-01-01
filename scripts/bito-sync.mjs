@@ -16,6 +16,8 @@ const OUT_FILE = "products.json";
 const PAGE_SIZE = 200;
 // BITO ayrim metodlarga sekundiga bitta so'rovga ruxsat beradi
 const PAUSE_MS = 1100;
+// Savatdagi sonni cheklash uchun. Fayl ochiq, shuning uchun bundan katta qoldiq "100" deb yoziladi.
+const MAX_IN_CART = 100;
 const MAX_TRIES = 4;
 const RETRY_CODES = new Set([10021, 10030, 10032]);
 // GitHub loglari ochiq repoda hammaga ko'rinadi, u yerda ichki ma'lumot chiqarmaymiz
@@ -164,14 +166,16 @@ async function main() {
         if (code.price) { amount = code.price; fromCode++; }
         else if (code.hasCode) badCodes.push(`${product.name} -> ${amount} (BITO narxi qoldi)`);
         if (!(amount > 0)) { noPrice++; continue; }
-        // Fayl hammaga ochiq: faqat saytga kerakli maydonlar, aniq qoldiq soni yozilmaydi
+        const left = Math.floor(stock.get(id) || 0);
+        // Fayl hammaga ochiq: faqat saytga kerakli maydonlar yoziladi
         items.push({
             id,
             name: publicName(product.name),
             category: String(product.category?.name || "").trim(),
             price: amount,
             image: imageUrl(product.image),
-            inStock: (stock.get(id) || 0) > 0
+            inStock: left > 0,
+            max: Math.max(0, Math.min(left, MAX_IN_CART))
         });
     }
     // Bo'sh javob saytdagi butun ro'yxatni o'chirib yubormasin

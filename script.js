@@ -49,7 +49,6 @@ const translations = {
         cat_tag: "BIZNING KATALOG",
         cat_title: "Mashhur mahsulotlar",
         cat_desc: "O‘zingizga kerakli qurilmani tanlang",
-        search_placeholder: "Mahsulot qidirish...",
         cat_all: "Barchasi",
         cat_phones: "Smartfonlar",
         cat_acc: "Aksessuarlar",
@@ -72,6 +71,7 @@ const translations = {
         currency: "so‘m",
         unit: "dona",
         remove_item: "O‘chirish",
+        cart_limit: "Bu tovardan ko‘proq qo‘shib bo‘lmaydi",
         empty_cart: "Savatcha bo‘sh! Avval mahsulot tanlang.",
         total_prefix: "Jami: ",
         show_password: "Parolni ko‘rsatish",
@@ -116,7 +116,6 @@ const translations = {
         cat_tag: "НАШ КАТАЛОГ",
         cat_title: "Популярные товары",
         cat_desc: "Выберите нужное устройство",
-        search_placeholder: "Поиск товара...",
         cat_all: "Все",
         cat_phones: "Смартфоны",
         cat_acc: "Аксессуары",
@@ -139,6 +138,7 @@ const translations = {
         currency: "сум",
         unit: "шт.",
         remove_item: "Удалить",
+        cart_limit: "Больше этого товара добавить нельзя",
         empty_cart: "Корзина пуста! Сначала выберите товар.",
         total_prefix: "Итого: ",
         show_password: "Показать пароль",
@@ -218,11 +218,29 @@ function escapeHtml(text) {
     return String(text).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 }
 
-function addToCart(name, price, id = name) {
+// max - BITO'dagi qoldiq. Savatdagi son undan oshmaydi, lekin ekranda ko'rsatilmaydi.
+function addToCart(name, price, id = name, max = Infinity) {
     const existing = cart.find(item => item.id === id);
+    if ((existing ? existing.quantity : 0) >= max) { showToast(translations[currentLang].cart_limit); return; }
     if (existing) existing.quantity++;
-    else cart.push({ id, name, price, quantity: 1 });
+    else cart.push({ id, name, price, max, quantity: 1 });
     updateCart();
+}
+
+let toastTimer;
+function showToast(text) {
+    let toast = document.getElementById("toast");
+    if (!toast) {
+        toast = document.createElement("div");
+        toast.id = "toast";
+        toast.className = "toast";
+        toast.setAttribute("role", "status");
+        document.body.append(toast);
+    }
+    toast.textContent = text;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 2500);
 }
 
 function removeFromCart(index) {
@@ -235,6 +253,7 @@ function changeQuantity(index, delta) {
     if (!cart[index]) return;
     const newQty = cart[index].quantity + delta;
     if (newQty <= 0) removeFromCart(index);
+    else if (newQty > cart[index].max) showToast(translations[currentLang].cart_limit);
     else {
         cart[index].quantity = newQty;
         updateCart();
@@ -283,7 +302,7 @@ function updateCart() {
                 <div class="qty-controls">
                     <button type="button" class="qty-btn" onclick="changeQuantity(${index}, -1)" aria-label="−">−</button>
                     <span class="qty-value">${item.quantity}</span>
-                    <button type="button" class="qty-btn plus" onclick="changeQuantity(${index}, 1)" aria-label="+">+</button>
+                    <button type="button" class="qty-btn plus${item.quantity >= item.max ? " is-limit" : ""}" onclick="changeQuantity(${index}, 1)" aria-label="+">+</button>
                     <button type="button" class="remove-btn" onclick="removeFromCart(${index})" title="${dict.remove_item}" aria-label="${dict.remove_item}">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <polyline points="3 6 5 6 21 6"></polyline>
@@ -321,7 +340,7 @@ function sendOrderToBot() {
     else alert(dict.total_prefix + total.toLocaleString("uz-UZ") + " " + dict.currency);
 }
 
-// 4-5. Tovarlar, qidiruv, filtr va katalog paneli: products.js
+// 4-5. Tovarlar va filtr: products.js, katalog paneli: catalog.js
 
 // 6. Profil paneli va Header Auth tugmalari
 function isUserLoggedIn() {

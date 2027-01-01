@@ -28,7 +28,7 @@ const formatPrice = price => String(price).replace(/\B(?=(\d{3})+(?!\d))/g, " ")
 
 function addProductToCart(id) {
     const product = allProducts.find(item => item.id === id);
-    if (product?.inStock) addToCart(product.name, product.price, product.id);
+    if (product?.inStock) addToCart(product.name, product.price, product.id, product.max);
 }
 
 function buyButton(product) {
@@ -58,10 +58,7 @@ function renderProducts() {
     const more = document.getElementById("products-more");
     if (!grid || !message || !more) return;
 
-    const query = (document.getElementById("search")?.value || "").toLowerCase().trim();
-    const found = allProducts.filter(product =>
-        (activeCategory === null || productSection(product).id === activeCategory)
-        && `${product.name} ${product.category} ${productSection(product).uz} ${productSection(product).ru}`.toLowerCase().includes(query));
+    const found = allProducts.filter(product => activeCategory === null || productSection(product).id === activeCategory);
 
     grid.innerHTML = found.slice(0, visibleCount).map(productCard).join("");
     const isFailed = productsState === "failed";
@@ -88,14 +85,6 @@ function renderCategories() {
         });
         return button;
     }));
-}
-
-function searchProducts() {
-    visibleCount = PRODUCTS_PER_PAGE;
-    // Qidiruv hamma kategoriya bo'yicha ishlaydi
-    activeCategory = null;
-    renderCategories();
-    renderProducts();
 }
 
 function renderAll() {
@@ -177,9 +166,6 @@ async function loadProducts() {
 document.addEventListener("click", e => {
     const button = e.target.closest("[data-product-id]");
     if (button) addProductToCart(button.dataset.productId);
-});
-document.getElementById("search")?.addEventListener("keydown", e => {
-    if (e.key === "Enter") searchProducts();
 });
 document.getElementById("products-more")?.addEventListener("click", () => {
     if (productsState === "failed") { loadProducts(); return; }
